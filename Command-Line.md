@@ -13,6 +13,18 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | `video-demo:sample-database` | Build the [sample database](Sample-Data) now (`--fresh` to rebuild) |
 | `video-demo:clean` | Free disk space (`--dry-run` to see what would go, `--browser` to remove Playwright too) |
 
+## Disk space
+
+The package itself is about 500 KB; the example videos stream from GitHub. What takes space is on the machine that makes videos: the recorder's browser (a few hundred MB, shared with other projects that use Playwright), each video's finished MP4s, raw recordings left by runs that stopped early, and sample databases.
+
+```bash
+php artisan video-demo:clean --dry-run   # what would be removed, and how much it frees
+php artisan video-demo:clean             # raw recordings, temporary files, files of deleted videos, old sample databases
+php artisan video-demo:clean --browser   # also the Playwright install (video-demo:install puts it back)
+```
+
+Finished videos, the current sample database and the library are never touched. Production needs only the published videos on the storage disk.
+
 ## `video-demo:generate`
 
 ```bash

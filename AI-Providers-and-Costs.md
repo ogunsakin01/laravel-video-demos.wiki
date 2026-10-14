@@ -18,6 +18,18 @@ Estimates for an app with about 80 routes:
 
 Sample data adds a little: the AI reads the access rules and adds records. Two real 30-second Sonnet videos on sample data cost $0.21 and $0.22.
 
+Real videos land close to these: a 30-second Haiku video cost $0.015 and a 90-second Opus video with two versions cost $0.67, both including two repairs. "Complete with AI" costs about a cent.
+
+Costs are worked out from the token counts the API returns and the prices in the config, which match [Anthropic's price list](https://platform.claude.com/docs/en/about-claude/pricing), per million tokens:
+
+| Model | Input | Cache write (5 min / 1 hour) | Cache read | Output |
+| --- | --- | --- | --- | --- |
+| Claude Opus 5.5 | $4 | $5 / $8 | $0.20 | $20 |
+| Claude Sonnet 5.5 | $2 | $2.50 / $4 | $0.10 | $10 |
+| Claude Haiku 5.5 | $0.10 | $0.125 / $0.20 | $0.01 | $0.50 |
+
+Haiku charges five times these prices for a request whose prompt (cached tokens included) is over 100K tokens, and the package counts that. Thinking is billed as output. Update the prices in the config if your provider's change.
+
 **The default model** is the cheapest one marked `reliable` whose provider has a key: Claude Sonnet 5.5 out of the box. Set `VIDEO_DEMO_MODEL` to choose your own.
 
 ## Keeping costs down

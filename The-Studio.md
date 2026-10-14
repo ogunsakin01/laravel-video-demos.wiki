@@ -43,6 +43,14 @@ Before planning, the start page is opened as the chosen user; before recording, 
 - **On sample data**, a page that fails (a 403, a redirect to sign-in, an error) goes back to the AI with the reason, since it usually means data is missing, such as a permission or a profile photo, which it can add.
 - **On your own data**, a failing page stops the video with the problem listed at the top, including Laravel's error message, and a **Try again on sample data** button.
 
+## Payments and other services
+
+- **Embedded fields**, such as Stripe Elements or PayPal buttons, sit in iframes. Plan steps can reach into them, and when a step fails the AI is shown each iframe and what's inside it.
+- **Hosted pages on another site**, such as Stripe Checkout, are reached by clicking through from your app.
+- **Test mode only.** Put the provider's test card numbers or test accounts in `ai.notes` (for Stripe, `4242 4242 4242 4242`). Never use real payment details.
+- **Things that arrive later**, such as a payment webhook, only work if your local app receives them, for example with `stripe listen --forward-to` your local address. The plan's `wait` step then waits for the result.
+- **Can't be automated:** CAPTCHAs, "Sign in with Google" and similar logins, codes sent by SMS, and email links. Sign the recorder in directly, or turn these off locally.
+
 ## Other pages
 
 - **Videos**: every video with its status, length and cost. Tick several to publish or unpublish them together.
