@@ -33,7 +33,8 @@ Watch each version, read the plan, follow the progress and see what the video ac
 
 - **Stop** a video while it is being made: at once if it is still queued, otherwise before its next AI request or by closing the recording browser. You pay only for what was used.
 - **Try again**: with a new plan, or record the same plan again at no AI cost.
-- **Make it again** (under Details): change the description, style, length, effort, spending limit, speed or sample data, and ask the AI for a new plan. Or record the same plan again for other versions or at another speed, for free.
+- **Make it again** (under Details): the same fields as the New video form, and one button. With **Ask the AI for a new plan** off, the same plan is recorded again for free, with your new style, versions, speed or limit. Turn it on for a new plan; it turns on by itself when you change the description, length, user, start page, data or model.
+- **Delete video…** first shows where the video is used: in the library, and every page in your code that shows it, by file and line. Those pages show nothing once it's gone; unpublish instead to keep the recording.
 - **Publish** or **Unpublish** to the library, and copy the **Embed** code once published.
 
 ### Pages are checked first
@@ -53,7 +54,7 @@ Before planning, the start page is opened as the chosen user; before recording, 
 
 ## Other pages
 
-- **Videos**: every video with its status, length and cost. Tick several to publish or unpublish them together.
+- **Videos**: every video with its status, length and cost. Tick several to publish, unpublish or delete them together. Deleting shows where each is used first.
 - **Ideas**: the AI reads your routes and suggests the videos your users most need. **Make this video** fills in the form. Ideas are saved; **Suggest more** adds to them, **Replace all** starts over. About a cent or two.
 - **Examples**: the same short video in each built-in style, to compare them. Streamed from GitHub; turn the page off with `VIDEO_DEMO_EXAMPLES=false`.
 - **Styles**: edit the built-in styles or add your own. See [Styles and Screens](Styles-and-Screens).

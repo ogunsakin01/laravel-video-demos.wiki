@@ -32,6 +32,8 @@ VideoDemo::retry($video);                         // a new plan
 VideoDemo::retry($video, sampleData: true);       // switch to sample data (always a new plan)
 VideoDemo::rerecord($video, speed: 1.0);          // the same plan again, at no AI cost
 VideoDemo::publish($video);                       // or unpublish()
+VideoDemo::embeds($video);                        // where your code shows it: [['file' => …, 'line' => …, 'text' => …]]
+VideoDemo::delete($video);                        // its recordings, and its library files if published
 
 VideoDemo::videos();                              // every video, newest first
 VideoDemo::find('approve-a-holiday-request');     // by id or slug
