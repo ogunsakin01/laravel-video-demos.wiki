@@ -1,0 +1,77 @@
+# Using It From Code
+
+Everything the studio does is available through the `VideoDemo` facade, so you can build your own screens, make videos from your own jobs, or skip the studio.
+
+```php
+use Ogunsakin01\VideoDemo\Facades\VideoDemo;
+
+// Queue a video. Every option is optional; a bad one throws InvalidArgumentException.
+$video = VideoDemo::make('How a manager approves a holiday request', [
+    'title' => 'Approve a holiday request',
+    'start' => '/time-off',
+    'length' => 60,               // seconds
+    'style' => 'spotlight',       // a style key or name
+    'devices' => ['desktop', 'mobile'],
+    'model' => 'claude-sonnet-5-5',
+    'max_cost' => 0.50,           // US dollars
+    'max_steps' => 20,
+    'speed' => 1.5,
+    'as' => 'manager',            // a user type, 'guest', or a user id or email
+    'sample_data' => true,        // the default; false records on your own local data
+    'private' => false,
+    'queue' => true,              // false makes it now, in this process
+]);
+```
+
+## Managing videos
+
+```php
+VideoDemo::estimate('claude-sonnet-5-5', 'medium', 60);  // ['low' => …, 'expected' => …, 'high' => …]
+VideoDemo::stop($video);
+VideoDemo::retry($video);                         // a new plan
+VideoDemo::retry($video, sampleData: true);       // switch to sample data (always a new plan)
+VideoDemo::rerecord($video, speed: 1.0);          // the same plan again, at no AI cost
+VideoDemo::publish($video);                       // or unpublish()
+
+VideoDemo::videos();                              // every video, newest first
+VideoDemo::find('approve-a-holiday-request');     // by id or slug
+```
+
+## Reading the library
+
+```php
+VideoDemo::library('public');                     // published videos, as the library shows them
+VideoDemo::search('holiday');
+VideoDemo::url($entry, 'video', 'mobile');        // a published video's MP4 or poster address
+```
+
+These work without the studio, so you can use them in production.
+
+## Everything else
+
+```php
+VideoDemo::suggest();                             // ideas from the AI, saved
+VideoDemo::ideas();
+VideoDemo::styles();
+VideoDemo::userTypes();                           // the user types found from your roles
+VideoDemo::models();
+VideoDemo::pages(as: 'manager');                  // pages that user type can open, with their headings
+VideoDemo::checkPages(['/time-off', '/reports'], as: 'manager');  // broken pages, at no AI cost
+```
+
+## The model and the event
+
+`Ogunsakin01\VideoDemo\Models\Video` is an Eloquent model with the status, plan, cost, log and recordings, so you can query it like any other.
+
+When a video's status changes, the package fires `Ogunsakin01\VideoDemo\Events\VideoStatusChanged` with the video and its old and new status. Listen for it to send a notification when a video is ready:
+
+```php
+use Ogunsakin01\VideoDemo\Enums\VideoStatus;
+use Ogunsakin01\VideoDemo\Events\VideoStatusChanged;
+
+Event::listen(function (VideoStatusChanged $event) {
+    if ($event->to === VideoStatus::Ready) {
+        // notify someone, publish it, …
+    }
+});
+```

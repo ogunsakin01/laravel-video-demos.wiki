@@ -1,0 +1,1 @@
+[Packagist](https://packagist.org/packages/ogunsakin01/laravel-video-demos) · [Changelog](https://github.com/ogunsakin01/laravel-video-demos/blob/main/CHANGELOG.md) · [Issues](https://github.com/ogunsakin01/laravel-video-demos/issues) · MIT licence

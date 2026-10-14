@@ -1,0 +1,35 @@
+# Upgrading
+
+1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.8, 0.9…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.8` to 0.9.
+
+   ```bash
+   composer require ogunsakin01/laravel-video-demos:^0.9
+   ```
+
+   Patch releases (0.9.0 to 0.9.1) arrive with a normal `composer update`.
+
+2. **Run the install command again.**
+
+   ```bash
+   php artisan video-demo:install
+   ```
+
+   It runs the package's new migrations, updates the recorder's browser, rebuilds the sample database if your migrations, seeders or factories changed, restarts the queue workers, and keeps your config. Updating never touches your videos, their plans, recordings or what they cost so far.
+
+3. **Make sure a worker is running** for the package's queue. A running worker keeps the code it loaded when it started; the install restarts it, and your process manager starts it again:
+
+   ```bash
+   php artisan queue:work video-demo
+   ```
+
+   With Horizon, run `php artisan horizon:terminate`. Do the same in production after a deploy.
+
+4. **Read the [changelog](https://github.com/ogunsakin01/laravel-video-demos/blob/main/CHANGELOG.md)**. If you published the config or the views, compare them with the new versions: new settings work without being in your published config, but changes to published views won't reach you.
+
+5. **If your app caches its config or views**, clear them: `php artisan optimize:clear`.
+
+## Notes for particular versions
+
+- **0.9**: new videos record on [sample data](Sample-Data) by default. Videos made before keep their setting; **Try again on sample data** switches one. Set `VIDEO_DEMO_SAMPLE_DATA=false` to keep recording on your own data by default.
+- **0.8**: `video-demo:install` became the one setup and upgrade command, and sample data arrived.
+- **0.4**: videos run on the package's own `video-demo` queue; a plain `queue:work` no longer picks them up.

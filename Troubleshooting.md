@@ -1,0 +1,71 @@
+# Troubleshooting
+
+Each video's page shows its progress log and, when something fails, what went wrong. Start there.
+
+## A page in your app has a problem, so the video wasn't recorded
+
+The page check opened a page as the chosen user and it failed: an HTTP error such as 403, a redirect to sign-in, a JavaScript error, or no response.
+
+- **On your own data**, it usually means your local user doesn't have what the page needs, such as a role, a permission or a finished profile. Press **Try again on sample data**: the AI reads the page's middleware and policies and adds what is missing. See [Sample Data](Sample-Data).
+- **On sample data**, the AI has already tried. The detail under the page (Laravel's error message, such as "Add your photo to meet people here") says what blocked it. Say in the description what the user needs, or add it to `ai.notes`.
+- **A 500 error** is a bug in the page itself. Open it in your browser as that user and fix it.
+
+## page.goto: Timeout 30000ms exceeded
+
+The page didn't arrive in time. From 0.9.1 the recorder waits up to a minute for the page itself and doesn't wait for slow images or scripts from other sites, which caused most of these. If you still see it:
+
+- Open the page in your browser. If it's slow there too, the recorder will be too.
+- Check the app is running at `APP_URL` or `VIDEO_DEMO_BASE_URL`.
+- With `php artisan serve`, set `PHP_CLI_SERVER_WORKERS=4`.
+
+## Building the sample database every time
+
+The base database is rebuilt only when the contents of a migration, seeder or factory change. Versions before 0.9.1 also rebuilt it after every `composer update`; update the package to fix that. A video waiting for a rebuild says "Building the sample database" in its progress; later videos copy it in under a second.
+
+## Your migrations could not run on SQLite
+
+Sample data uses SQLite. A migration with MySQL-only SQL (a raw `ALTER TABLE … MODIFY`, a fulltext index on old SQLite) stops the build. Guard it:
+
+```php
+if (DB::getDriverName() === 'mysql') {
+    DB::statement('...');
+}
+```
+
+Or record on your own data: untick **Record on sample data**, or set `VIDEO_DEMO_SAMPLE_DATA=false`.
+
+## Object of class Closure could not be converted to string
+
+Fixed in 0.7.1. It happened in apps whose controllers add middleware with `$this->middleware(function ...)`. Update the package.
+
+## The video was made by the old version after I updated
+
+A running queue worker keeps the code it started with. Run `php artisan video-demo:install` (it restarts workers), then make sure `php artisan queue:work video-demo` is running.
+
+## The video is started twice, or the queue says the job timed out
+
+Your queue connection's `retry_after` is shorter than the video takes. Leave `VIDEO_DEMO_QUEUE_CONNECTION` empty to use the package's own connection, or raise `retry_after` to at least 1800.
+
+## Nothing happens after I press Generate
+
+No worker is running for the package's queue:
+
+```bash
+php artisan queue:work video-demo
+```
+
+## ffmpeg could not be run / signal 6
+
+Install ffmpeg, or point `VIDEO_DEMO_FFMPEG` at a copy. Bundled builds, such as Remotion's, may need a wrapper script; see [Installation](Installation#ffmpeg-that-isnt-on-your-path).
+
+## Playwright is not installed
+
+Run `php artisan video-demo:install`. If you removed it with `video-demo:clean --browser`, the install puts it back.
+
+## Videos in my app don't play in the recording
+
+Playwright's Chromium can't play MP4. Set `VIDEO_DEMO_BROWSER_CHANNEL=chrome`.
+
+## Could not find a visible element
+
+A step's button or field wasn't on the page as the plan expected. The AI gets the page as it was and fixes the plan, up to the repair limit (`limits.max_repairs`). If it keeps failing, make the description more precise or give a start page.

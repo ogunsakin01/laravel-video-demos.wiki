@@ -1,0 +1,49 @@
+# Command Line
+
+Everything the studio does is also a command, so scripts, CI and AI agents can make videos too. Add `--json` for output a program can read.
+
+| Command | What it does |
+| --- | --- |
+| `video-demo:install` | Set up or upgrade: config, migrations, the recorder's browser, the sample database. See [Installation](Installation). |
+| `video-demo:generate "<description>"` | Make a video. Waits for it, printing an estimated cost first; exits non-zero if it fails. |
+| `video-demo:suggest` | Ideas for the videos worth making first (`--replace` starts over) |
+| `video-demo:list` | Every video, with its status and cost |
+| `video-demo:publish <slug>` | Publish to the library (`--unpublish` takes it out) |
+| `video-demo:refresh` | Record every published video again from its plan, at no AI cost |
+| `video-demo:sample-database` | Build the [sample database](Sample-Data) now (`--fresh` to rebuild) |
+| `video-demo:clean` | Free disk space (`--dry-run` to see what would go, `--browser` to remove Playwright too) |
+
+## `video-demo:generate`
+
+```bash
+php artisan video-demo:generate "How a recruiter posts a job, from the jobs page to a live listing" \
+    --length=60 --style=clean --devices=desktop,mobile
+
+# An ad-style video, published when it's ready
+php artisan video-demo:generate "Show off posting a job" --style=ad --publish
+```
+
+| Option | What it does |
+| --- | --- |
+| `--title=` | The video's title (the AI suggests one otherwise) |
+| `--length=` | Target length in seconds |
+| `--style=` | `clean`, `quick`, `detailed`, `showcase`, `ad`, `spotlight`, or a style of your own |
+| `--devices=` | `desktop`, `tv`, `tablet`, `mobile`, comma-separated |
+| `--model=`, `--effort=` | The AI model, and its effort (Claude only) |
+| `--start=` | The page to start on, such as `/jobs` |
+| `--as=` | A user type such as `admin` or `member`, `guest`, or a user id or email |
+| `--own-data` | Record on your own local data instead of [sample data](Sample-Data) |
+| `--max-cost=` | The spending limit in dollars, such as `0.50` |
+| `--max-steps=` | The most steps the plan may have |
+| `--speed=` | Playback speed, from 0.25 to 4 |
+| `--private` | List it in the private library only |
+| `--publish` | Publish it when it's ready |
+| `--queue` | Queue it and return straight away, instead of waiting |
+| `--json` | Print the result as JSON |
+
+With `--json`, the result has the video's `id`, `slug`, `status`, `error`, `cost`, length and links, and any broken pages found before recording under `issues`. An agent can read it, fix what failed and run the command again.
+
+## For AI agents
+
+- The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines: run `php artisan boost:install` and choose it.
+- [llms.txt](https://github.com/ogunsakin01/laravel-video-demos/blob/main/llms.txt) is a short summary of the package for AI models.

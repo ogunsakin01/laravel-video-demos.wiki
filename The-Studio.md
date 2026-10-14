@@ -1,0 +1,52 @@
+# The Studio
+
+The studio is where videos are made, at `/video-demo/studio`. It is only registered when `APP_ENV` is `local` (or `VIDEO_DEMO_STUDIO=true`), and never in production unless you set `studio.allow_in_production`. When it is off, its routes, including the recorder's signed sign-in link, don't exist.
+
+On a developer's machine the studio is open. Anywhere else it is enabled, such as a staging server, only users your `viewVideoDemoStudio` gate allows can use it; without the gate it is closed:
+
+```php
+Gate::define('viewVideoDemoStudio', fn ($user) => $user->isAdmin());
+```
+
+## New video
+
+Describe the flow, or type a few words and press **Complete with AI** (about a cent). Then choose:
+
+| Field | What it does |
+| --- | --- |
+| **Length** | A target in seconds. Captions and pauses stretch or shrink to fit. |
+| **Versions** | Desktop, TV, tablet, mobile. One plan is recorded on each; extra versions cost no AI. See [Styles and Screens](Styles-and-Screens). |
+| **Style** | How the AI writes the video and how cards and captions look. |
+| **Record as** | The type of user the video shows the app as, such as Admin or Member, or a guest (signed out). Types come from your roles: spatie/laravel-permission, Laratrust, Bouncer, a `role_id` or `role`/`type` column, or an `is_admin` flag. Otherwise list them in `recorder.user_types`. |
+| **Record on sample data** | On by default. Records against a copy of a database built for videos, instead of your own data. See [Sample Data](Sample-Data). |
+| **Start page** | Search the pages that type of user can open, by title or address, or type any path (`/jobs/5`). |
+| **Model and effort** | Which AI model plans the video, and how hard it thinks (Claude only). |
+| **Spending limit** | The most this video may cost: $0.50 unless you change it here, or for every video with `VIDEO_DEMO_MAX_COST`. The AI is told its budget and stops before going over. |
+| **Max steps** | The most steps the plan may have. Fewer steps make a shorter, cheaper plan. |
+| **Playback speed** | 1× (real time) to 3×. |
+
+The estimated cost updates as you change things, and stays in view as you scroll.
+
+## The video page
+
+Watch each version, read the plan, follow the progress and see what the video actually cost.
+
+- **Stop** a video while it is being made: at once if it is still queued, otherwise before its next AI request or by closing the recording browser. You pay only for what was used.
+- **Try again**: with a new plan, or record the same plan again at no AI cost.
+- **Make it again** (under Details): change the description, style, length, effort, spending limit, speed or sample data, and ask the AI for a new plan. Or record the same plan again for other versions or at another speed, for free.
+- **Publish** or **Unpublish** to the library, and copy the **Embed** code once published.
+
+### Pages are checked first
+
+Before planning, the start page is opened as the chosen user; before recording, every page in the plan is. This costs no AI.
+
+- **On sample data**, a page that fails (a 403, a redirect to sign-in, an error) goes back to the AI with the reason, since it usually means data is missing, such as a permission or a profile photo, which it can add.
+- **On your own data**, a failing page stops the video with the problem listed at the top, including Laravel's error message, and a **Try again on sample data** button.
+
+## Other pages
+
+- **Videos**: every video with its status, length and cost. Tick several to publish or unpublish them together.
+- **Ideas**: the AI reads your routes and suggests the videos your users most need. **Make this video** fills in the form. Ideas are saved; **Suggest more** adds to them, **Replace all** starts over. About a cent or two.
+- **Examples**: the same short video in each built-in style, to compare them. Streamed from GitHub; turn the page off with `VIDEO_DEMO_EXAMPLES=false`.
+- **Styles**: edit the built-in styles or add your own. See [Styles and Screens](Styles-and-Screens).
+- **Requested by users**: searches in your library that found nothing. Click one to start a video.
