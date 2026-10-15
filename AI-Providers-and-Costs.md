@@ -40,6 +40,7 @@ Haiku charges five times these prices for a request whose prompt (cached tokens 
 - **Give a start page** and a precise description, so the AI reads less code.
 - **Narrow `ai.code.paths`** to the folders that matter, and put facts the code doesn't show in `ai.notes`.
 - **Re-record instead of re-planning** after a design change: free.
+- **Improve with AI before planning again.** A cent or two to sharpen the description from how the last attempt went can save a failed plan and its repairs.
 - **Add versions, not videos.** Screens share one plan.
 - **Stop** a video the moment it is going wrong.
 

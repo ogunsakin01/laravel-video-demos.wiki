@@ -33,7 +33,7 @@ Watch each version, read the plan, follow the progress and see what the video ac
 
 - **Stop** a video while it is being made: at once if it is still queued, otherwise before its next AI request or by closing the recording browser. You pay only for what was used.
 - **Try again**: with a new plan, or record the same plan again at no AI cost.
-- **Make it again** (under Details): the same fields as the New video form, and one button. With **Ask the AI for a new plan** off, the same plan is recorded again for free, with your new style, versions, speed or limit. Turn it on for a new plan; it turns on by itself when you change the description, length, user, start page, data or model.
+- **Make it again** (under Details): the same fields as the New video form, and one button. **Improve with AI** rewrites the description from how the video went (its plan, the steps that failed, its length), and from what you say should be better, if anything. It lists each change and why, and only fills in the form. With **Ask the AI for a new plan** off, the same plan is recorded again for free, with your new style, versions, speed or limit. Turn it on for a new plan; it turns on by itself when you change the description, length, user, start page, data or model.
 - **Delete video…** first shows where the video is used: in the library, and every page in your code that shows it, by file and line. Those pages show nothing once it's gone; unpublish instead to keep the recording.
 - **Publish** or **Unpublish** to the library, and copy the **Embed** code once published.
 
