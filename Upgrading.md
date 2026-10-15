@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.12.1**: built-in music tracks are downloaded from GitHub when jsDelivr is down.
 - **0.12**: run `php artisan video-demo:install` for the new spending table; what you have spent so far is carried over. Cloud voices appear when an OpenAI, Gemini or ElevenLabs key is set, and four [built-in music tracks](Voice-Over-and-Music#music) are offered.
 - **0.11**: [voice-over and music](Voice-Over-and-Music), both off by default. Run `php artisan video-demo:install` for the new columns, and `video-demo:install-voice` if you want the free local voices. Apps that extend `Recorder::record()` need its new last parameter, `array $voice = []`.
 - **0.10**: **Make it again** is one form with an **Ask the AI for a new plan** toggle. Deleting a video shows where it is used first.
