@@ -26,6 +26,7 @@ Everything is in `config/video-demo.php`, with comments. `video-demo:install` pu
 | `studio.enabled` | `VIDEO_DEMO_STUDIO` | Turn the studio on outside `local` |
 | `studio.gate` | | Who may use the studio outside local |
 | `library.public`, `library.private` | | The library's prefixes, middleware and domains |
+| `library.stats` | `VIDEO_DEMO_STATS` | Count plays, how far viewers get, and searches that found nothing (off); see [The Library](The-Library#how-videos-are-watched) |
 | `limits.max_cost_per_video` | `VIDEO_DEMO_MAX_COST` | Each new video's spending limit ($0.50) |
 | `limits` | | Request and repair limits per video |
 | `styles` | | The styles offered at first |

@@ -34,6 +34,10 @@ VideoDemo::stop($video);
 VideoDemo::retry($video);                         // a new plan
 VideoDemo::retry($video, sampleData: true);       // switch to sample data (always a new plan)
 VideoDemo::rerecord($video, speed: 1.0);          // the same plan again, at no AI cost
+VideoDemo::updatePlan($video, ['steps' => $steps]); // a plan edited by hand; throws InvalidArgumentException with what's wrong
+VideoDemo::verify($video);                        // does it still work? ['ok' => false, 'step' => 3, 'device' => 'mobile', 'error' => …]
+VideoDemo::translate($video, 'fr');               // the same video in French, made from its plan (queued)
+VideoDemo::export($video, 'gif');                 // the path of a GIF, 'square' or 'vertical' copy
 VideoDemo::publish($video);                       // or unpublish()
 VideoDemo::embeds($video);                        // where your code shows it: [['file' => …, 'line' => …, 'text' => …]]
 VideoDemo::delete($video);                        // its recordings, and its library files if published
@@ -48,6 +52,7 @@ VideoDemo::find('approve-a-holiday-request');     // by id or slug
 VideoDemo::library('public');                     // published videos, as the library shows them
 VideoDemo::search('holiday');
 VideoDemo::url($entry, 'video', 'mobile');        // a published video's MP4, poster or subtitles address
+VideoDemo::forPage('jobs.create');                // the videos that show a page, by route name or path; the current route when left out
 ```
 
 These work without the studio, so you can use them in production.
@@ -64,7 +69,7 @@ VideoDemo::pages(as: 'manager');                  // pages that user type can op
 VideoDemo::checkPages(['/time-off', '/reports'], as: 'manager');  // broken pages, at no AI cost
 ```
 
-## The model and the event
+## The model and the events
 
 `Ogunsakin01\VideoDemo\Models\Video` is an Eloquent model with the status, plan, cost, log and recordings, so you can query it like any other.
 
@@ -80,3 +85,5 @@ Event::listen(function (VideoStatusChanged $event) {
     }
 });
 ```
+
+When a check finds that a video no longer works (`video-demo:verify`, **Does it still work?** or `VideoDemo::verify()`), the package fires `Ogunsakin01\VideoDemo\Events\VideoBroke` with the video and the result: the `step`, `device`, `error` and `url`.

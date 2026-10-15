@@ -44,6 +44,11 @@ While a video is being made, a bar at the top shows how far along it is and abou
 - **Make it again** (under Details): the same fields as the New video form, and one button. **Improve with AI** rewrites the description from how the video went (its plan, the steps that failed, its length), and from what you say should be better, if anything. It lists each change and why, and only fills in the form. With **Ask the AI for a new plan** off, the same plan is recorded again for free, with your new style, versions, speed or limit. Turn it on for a new plan; it turns on by itself when you change the description, length, user, start page, data or model.
 - **Delete video…** first shows where the video is used: in the library, and every page in your code that shows it, by file and line. Those pages show nothing once it's gone; unpublish instead to keep the recording.
 - **Publish** or **Unpublish** to the library, and copy the **Embed** code once published.
+- **Plan**: every step, editable. Reword a caption or a voice-over line, fix a button's name, reorder or remove steps, then **Save and record it again** for free. See [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date#edit-a-plan-by-hand).
+- **Does it still work?** plays the video's steps in your app without recording them, at no AI cost, and shows the step that broke with a picture of the page. See [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date).
+- **Downloads**: each version's MP4, and copies made on request: a GIF, and square and vertical MP4s for social posts. See [Styles and Screens](Styles-and-Screens#gif-square-and-vertical-copies).
+- **Other languages** makes the video in another language from its plan. See [Other Languages](Other-Languages).
+- **Watching**, on a published video, shows how it is watched when the app counts it. See [The Library](The-Library#how-videos-are-watched).
 
 ### Where to put it
 

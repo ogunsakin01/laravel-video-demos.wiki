@@ -11,6 +11,8 @@
 - [Styles and Screens](Styles-and-Screens)
 - [Voice-over and Music](Voice-Over-and-Music)
 - [Command Line](Command-Line)
+- [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date)
+- [Other Languages](Other-Languages)
 
 **Showing videos**
 - [The Library](The-Library)

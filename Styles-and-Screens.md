@@ -26,6 +26,11 @@ On the studio's **Styles** page you can edit these or add your own:
 - **App appearance**: record the app in light or dark mode, for apps that follow the device's setting.
 - **Zoom**: the camera eases in on each button and field as it is used, and pulls back out for captions, title cards and new pages. It is added after recording, so clicks and typing behave exactly as without it.
 - **Highlight**: an outline around what is being used, with the rest of the page dimmed.
+- **Logo**: your logo (PNG, JPG, WebP or SVG, up to 1 MB) in a corner of every frame, title cards included.
+- **End card**: a title card after the last step, such as "Try it at example.com", with an optional sentence under it. It is added when recording, so it never shows in the plan.
+- **Voice-over** and **background music** that new videos in the style start with.
+
+A video keeps a copy of its style, so a logo or end card added later reaches videos already made when you choose the style again under **Make it again**.
 
 The built-in styles come from `config/video-demo.php` and are copied into the database the first time.
 
@@ -41,6 +46,25 @@ The built-in styles come from `config/video-demo.php` and are copied into the da
 The AI writes one plan for all of them. Where a layout differs, such as navigation behind a menu button on small screens, it adds steps for just those screens. Each extra version only adds recording time on your machine, not AI cost.
 
 The library's player picks the version that suits the viewer's screen. Sizes and defaults are in `devices` and `default_devices`.
+
+## GIF, square and vertical copies
+
+**Downloads** on a finished video's page makes copies for places that don't play the video as it is:
+
+| Copy | For | What it is |
+| --- | --- | --- |
+| GIF | READMEs, changelogs, emails, chat | 800 pixels wide at 12 frames a second; videos over 45 seconds get 640 pixels and 8 frames, to stay small |
+| Square | Social feeds | 1080×1080 MP4 with the title above the app |
+| Vertical | Stories, Reels, Shorts | 1080×1920 MP4 with the title above the app and your site's address below |
+
+In the square and vertical copies, the app is cropped to fit and the picture follows each step as it happens. They keep the video's sound. All are made on your machine, with any ffmpeg build, at no AI cost.
+
+```bash
+php artisan video-demo:export post-a-job --format=gif --out=docs/post-a-job.gif
+php artisan video-demo:export post-a-job --format=vertical --device=mobile
+```
+
+Videos recorded before v0.17.0 don't know where each step happened, so their square and vertical copies stay centred; recording them again fixes that.
 
 ## Speed
 

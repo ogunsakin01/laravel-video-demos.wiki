@@ -31,6 +31,27 @@ The library reads the published manifest, so production needs only the storage d
 
 Each published video's page in the studio has this code ready to copy, plus a plain HTML `<video>` tag for pages outside your app.
 
+A video made in [other languages](Other-Languages) plays in the page's language when there is a version in it. `language="fr"` picks one, and `:language="false"` always plays the video named.
+
+## Videos for this page
+
+Put this in your layout once, and every page shows the videos made of it:
+
+```blade
+<x-video-demo::help />
+```
+
+It shows a **Videos for this page** button that opens into the list, each ready to play. Pages no video shows render nothing. Pages are matched by route, so a video that opens `/jobs/7` is listed on `/jobs/42` too, and videos that start on the page come first.
+
+| Attribute | What it does |
+| --- | --- |
+| `route="jobs.create"` or `route="/jobs/create"` | List another page's videos |
+| `area="private"` | Include private videos |
+| `label="Help with this page"` | The button's words |
+| `:open="true"` | Start it open |
+
+It takes its font from your page, and its colours follow light and dark mode. `VideoDemo::forPage('jobs.create')` gives the same list for a menu of your own. Videos published before v0.17.0 don't know their pages yet: publish them again (or run `video-demo:refresh`) to list them.
+
 To restyle the library pages, publish the views:
 
 ```bash
@@ -40,6 +61,19 @@ php artisan vendor:publish --tag=video-demo-views
 ## Videos users ask for
 
 When a search finds nothing, users can ask for a video. Requests are stored in production. To see them in your local studio, set the same `VIDEO_DEMO_REQUESTS_TOKEN` in both environments and `VIDEO_DEMO_PRODUCTION_URL` locally.
+
+## How videos are watched
+
+Set `VIDEO_DEMO_STATS=true` in production to count:
+
+- **Plays**, and how many viewers reach a quarter, half, three quarters and the end of each video. The player sends these as the video plays, once per page view.
+- **Searches that found nothing**, by their words.
+
+Only daily totals are kept, in the `video_demo_stats` table: no cookies, IP addresses or user ids. With the requests token set (above), the studio reads them from production:
+
+- A published video's page shows its plays, how many watched to the end, and where most viewers stop, such as "between 25% and 50%, around 0:23, in 'Fill in the details'".
+- The videos page lists searches that found nothing, each a link to start a video.
+- **Ideas** puts what users asked for and searched for first.
 
 ## Publishing to production
 

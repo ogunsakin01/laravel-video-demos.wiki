@@ -5,6 +5,8 @@
 - **Sample data** is reached only by the recorder's browser, through a cookie signed with your app key, and only while the studio is enabled. A request carrying it uses the video's copy of the database for every connection, so it can't reach your own data, and mail and broadcasts don't go out.
 - **Prompt injection.** Text in your code, data or pages could try to give the model instructions. The model can only read the allowed folders, add sample data, and write plans; plans run in a browser as the recorder's user. Record on sample data, never on a copy of production.
 - **Personal data.** Videos show whatever is on screen. Sample data keeps real people out of them.
+- **Watch counts** (`VIDEO_DEMO_STATS`, off by default) keep only daily totals per video, and the words of searches that found nothing. No cookies are set and no IP addresses or user ids are stored. Searches are what users typed, so they are checked for secrets before Ideas sends them to the AI.
+- **The language cookie** the recorder sends for a video in another language only sets the app's locale, and only where the studio is enabled.
 - **Private videos** on a public disk can be opened by anyone who has the address; use a private bucket.
 - **Your API key** stays in your local `.env` and is never needed in production.
 

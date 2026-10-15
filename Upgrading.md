@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.17**: run `php artisan video-demo:install` for the new columns and table and the GIF encoder, then restart your queue worker. Publish videos again (or run `video-demo:refresh`) for `<x-video-demo::help />` to list them on their pages. Apps that extend `Recorder::run()` need its new return type, `string`; apps that extend `Encoder::frames()` or `Encoder::join()` need their new last parameter, `?int $fps = null`.
 - **0.16**: run `php artisan video-demo:install` for the new column behind **Where to put it**, then restart your queue worker (finding spots runs on the package's queue).
 - **0.15**: run `php artisan video-demo:install` for the new columns (a video's language) and the Promo reel style, then restart your queue worker. Videos are now written in the language of your app's pages: check a video's Language if your pages carry a `lang` you don't want it in. Apps that call `Voices::flush()` in tests can pass each voice's language as a second argument.
 - **0.14**: run `php artisan video-demo:install` for the new column. Videos play at 1× by default now that waits are cut out: if you published the config, change the `speed` default from 2 to 1 (or set `VIDEO_DEMO_SPEED=1`). Use `php artisan video-demo:work` to make several videos at once. Apps that extend `Encoder::encode()` need its new last parameter, `?Timeline $timeline = null`.

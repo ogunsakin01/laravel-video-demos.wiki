@@ -11,6 +11,9 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | `video-demo:list` | Every video, with its status and cost |
 | `video-demo:publish <slug>` | Publish to the library (`--unpublish` takes it out) |
 | `video-demo:refresh` | Record every published video again from its plan, at no AI cost |
+| `video-demo:verify` | Check that videos still work after a change, without recording them or using AI (`--changed=origin/main`, `--fix`). See [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date). |
+| `video-demo:translate <slug> <languages…>` | Make a video in other languages from its plan (`--voice=`, `--publish`, `--queue`). See [Other Languages](Other-Languages). |
+| `video-demo:export <slug>` | A GIF, square or vertical copy (`--format=gif\|square\|vertical`, `--device=`, `--out=`). See [Styles and Screens](Styles-and-Screens#gif-square-and-vertical-copies). |
 | `video-demo:sample-database` | Build the [sample database](Sample-Data) now (`--fresh` to rebuild) |
 | `video-demo:install-voice` | Install the free local voice for [voice-overs](Voice-Over-and-Music) |
 | `video-demo:clean` | Free disk space (`--dry-run` to see what would go, `--browser` to remove Playwright too) |
