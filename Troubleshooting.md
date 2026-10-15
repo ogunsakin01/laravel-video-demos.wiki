@@ -66,6 +66,14 @@ Run `php artisan video-demo:install`. If you removed it with `video-demo:clean -
 
 Playwright's Chromium can't play MP4. Set `VIDEO_DEMO_BROWSER_CHANNEL=chrome`.
 
+## The voice-over couldn't be made
+
+The video is still made, silent, and the log says why. "The local voice is not installed": run `php artisan video-demo:install-voice`. The voice list only offers voices that work on your machine, so pick one from it again after moving a project.
+
+## Play sample or Play shows an error
+
+Samples are spoken in the web request. If your `VIDEO_DEMO_FFMPEG` is a wrapper script that uses `$HOME`, note that web servers often don't set `HOME`; use full paths in the script. Videos themselves are made by the queue worker.
+
 ## Could not find a visible element
 
 A step's button or field wasn't on the page as the plan expected. The AI gets the page as it was and fixes the plan, up to the repair limit (`limits.max_repairs`). If it keeps failing, make the description more precise or give a start page.

@@ -30,6 +30,8 @@ Everything is in `config/video-demo.php`, with comments. `video-demo:install` pu
 | `limits` | | Request and repair limits per video |
 | `styles` | | The styles offered at first |
 | `devices`, `default_devices` | | Screen sizes, and which are switched on |
+| `voice.default`, `music.default` | `VIDEO_DEMO_VOICE`, `VIDEO_DEMO_MUSIC` | The voice-over and music new videos start with; see [Voice-over and Music](Voice-Over-and-Music) |
+| `music.volume`, `music.tracks` | | Music's volume, and your own tracks |
 | `ui.name` | `VIDEO_DEMO_NAME` | The name on the studio and library pages |
 | `ui.accent`, `ui.logo`, `ui.font_url` | | The look of the studio and library |
 | `ui.favicon` | `VIDEO_DEMO_FAVICON` | The tab icon: the package's own, `app` for your app's favicon, or an image URL |

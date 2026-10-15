@@ -20,6 +20,7 @@ php artisan video-demo:install
 | Make your first video | [The Studio](The-Studio) |
 | Record without your own data, as any type of user | [Sample Data](Sample-Data) |
 | Choose how videos look and which screens they cover | [Styles and Screens](Styles-and-Screens) |
+| Add a narrator and background music | [Voice-over and Music](Voice-Over-and-Music) |
 | Show videos to your users | [The Library](The-Library) |
 | Make videos from scripts, CI or an AI agent | [Command Line](Command-Line) |
 | Build your own screens on top of it | [Using It From Code](Using-It-From-Code) |

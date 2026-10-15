@@ -40,6 +40,14 @@ Yes. The recorder uses the app in a real browser, so it doesn't matter how pages
 
 Yes. Sample data uses SQLite, and most migrations run on it unchanged; one that only runs on MySQL needs a guard. See [Troubleshooting](Troubleshooting#your-migrations-could-not-run-on-sqlite).
 
+### Can videos have a narrator or music?
+
+Yes, both optional. Claude writes a line for each step, and a voice speaks it: a free local voice after `php artisan video-demo:install-voice`, or your computer's own voice. Music is your own tracks. See [Voice-over and Music](Voice-Over-and-Music).
+
+### Does Anthropic speak the voice-over?
+
+No: Anthropic's API has no speech output, so Claude writes the lines and a separate voice speaks them. That works with only an Anthropic key, for free, using the local voices.
+
 ### Can I use OpenAI, Gemini or a local model?
 
 Yes, through Prism. See [AI Providers and Costs](AI-Providers-and-Costs#providers).

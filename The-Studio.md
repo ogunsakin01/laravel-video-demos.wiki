@@ -17,6 +17,7 @@ Describe the flow, or type a few words and press **Complete with AI** (about a c
 | **Length** | A target in seconds. Captions and pauses stretch or shrink to fit. |
 | **Versions** | Desktop, TV, tablet, mobile. One plan is recorded on each; extra versions cost no AI. See [Styles and Screens](Styles-and-Screens). |
 | **Style** | How the AI writes the video and how cards and captions look. |
+| **Voice-over** and **Background music** | A narrator and a track, with Play buttons to hear them. None by default. See [Voice-over and Music](Voice-Over-and-Music). |
 | **Record as** | The type of user the video shows the app as, such as Admin or Member, or a guest (signed out). Types come from your roles: spatie/laravel-permission, Laratrust, Bouncer, a `role_id` or `role`/`type` column, or an `is_admin` flag. Otherwise list them in `recorder.user_types`. |
 | **Record on sample data** | On by default. Records against a copy of a database built for videos, instead of your own data. See [Sample Data](Sample-Data). |
 | **Start page** | Search the pages that type of user can open, by title or address, or type any path (`/jobs/5`). |

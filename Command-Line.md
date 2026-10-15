@@ -11,6 +11,7 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | `video-demo:publish <slug>` | Publish to the library (`--unpublish` takes it out) |
 | `video-demo:refresh` | Record every published video again from its plan, at no AI cost |
 | `video-demo:sample-database` | Build the [sample database](Sample-Data) now (`--fresh` to rebuild) |
+| `video-demo:install-voice` | Install the free local voice for [voice-overs](Voice-Over-and-Music) |
 | `video-demo:clean` | Free disk space (`--dry-run` to see what would go, `--browser` to remove Playwright too) |
 
 ## Disk space
@@ -45,6 +46,8 @@ php artisan video-demo:generate "Show off posting a job" --style=ad --publish
 | `--start=` | The page to start on, such as `/jobs` |
 | `--as=` | A user type such as `admin` or `member`, `guest`, or a user id or email |
 | `--own-data` | Record on your own local data instead of [sample data](Sample-Data) |
+| `--voice=` | A voice-over, such as `kokoro:af_heart`; `none` for no voice |
+| `--music=` | A background music track's key; `none` for no music |
 | `--max-cost=` | The spending limit in dollars, such as `0.50` |
 | `--max-steps=` | The most steps the plan may have |
 | `--speed=` | Playback speed, from 0.25 to 4 |

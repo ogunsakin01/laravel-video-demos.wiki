@@ -18,6 +18,8 @@ $video = VideoDemo::make('How a manager approves a holiday request', [
     'speed' => 1.5,
     'as' => 'manager',            // a user type, 'guest', or a user id or email
     'sample_data' => true,        // the default; false records on your own local data
+    'voice' => 'kokoro:af_heart', // a voice-over; VideoDemo::voices() lists them
+    'music' => 'brand',           // a music track; VideoDemo::music() lists them
     'private' => false,
     'queue' => true,              // false makes it now, in this process
 ]);
@@ -44,7 +46,7 @@ VideoDemo::find('approve-a-holiday-request');     // by id or slug
 ```php
 VideoDemo::library('public');                     // published videos, as the library shows them
 VideoDemo::search('holiday');
-VideoDemo::url($entry, 'video', 'mobile');        // a published video's MP4 or poster address
+VideoDemo::url($entry, 'video', 'mobile');        // a published video's MP4, poster or subtitles address
 ```
 
 These work without the studio, so you can use them in production.

@@ -1,12 +1,12 @@
 # Upgrading
 
-1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.9, 0.10…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.9` to 0.10.
+1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.10, 0.11…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.10` to 0.11.
 
    ```bash
-   composer require ogunsakin01/laravel-video-demos:^0.10
+   composer require ogunsakin01/laravel-video-demos:^0.11
    ```
 
-   Patch releases (0.10.0 to 0.10.1) arrive with a normal `composer update`.
+   Patch releases (0.11.0 to 0.11.1) arrive with a normal `composer update`.
 
 2. **Run the install command again.**
 
@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.11**: [voice-over and music](Voice-Over-and-Music), both off by default. Run `php artisan video-demo:install` for the new columns, and `video-demo:install-voice` if you want the free local voices. Apps that extend `Recorder::record()` need its new last parameter, `array $voice = []`.
 - **0.10**: **Make it again** is one form with an **Ask the AI for a new plan** toggle. Deleting a video shows where it is used first.
 - **0.9.1**: new videos start with a $0.50 spending limit (`VIDEO_DEMO_MAX_COST` changes it).
 - **0.9**: new videos record on [sample data](Sample-Data) by default. Videos made before keep their setting; **Try again on sample data** switches one. Set `VIDEO_DEMO_SAMPLE_DATA=false` to keep recording on your own data by default.
