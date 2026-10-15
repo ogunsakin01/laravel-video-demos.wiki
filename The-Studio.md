@@ -49,13 +49,19 @@ While a video is being made, a bar at the top shows how far along it is and abou
 
 Once a video is ready, **Suggest where to put it** finds places in your app where people doing that task would see it. It opens the pages the video visits, as the same user and on the same sample data, lists their sections, and the AI picks two or three: the top of the form the video teaches, an empty state the task fills, a help panel beside it. It's one short request, about a cent, added to the video's cost.
 
+It suggests the collapsible player, `<x-video-demo::player slug="…" collapsible />`: a slim "How-to video" bar people can open and minimise again, so it sits in a page without taking it over.
+
+**Every spot is checked to fit.** The real player is put into the page, minimised and open, on a desktop and a phone screen, and the page is compared with how it was: it mustn't make the page scroll sideways, squeeze or push aside what's beside it (as dropping it into a row of cards would), or be clipped or covered. If one position fails (above the section, at its top inside it, or below it), the others are tried; a spot that can't fit anywhere is marked **May upset the layout**, with what the check found.
+
 Each spot shows:
 
-- **A screenshot** of the page with a card for the video in place, outlined, on a desktop and a phone screen.
-- **Why** it fits, in one sentence.
-- **Where to paste** the player tag: the view and line that show that section, when a view does (text from the database or translation files can't be traced to a line), and the tag to copy.
+- **Pictures** of the page with the video in place and outlined: switch between desktop and phone, minimised and open.
+- **Why** it fits, in one sentence, and whether it **fits** on desktop and phone.
+- **How to add it**, in three steps: open the view at its line (with a button to copy the path), paste the tag (with the lines of code around it and the tag shown in place), and publish the video. The line is worked out from the section's opening tag in your view; for a page's whole content it's the first line inside your layout. When the section's text comes from the database or a translation, it can't be traced to a line, and the panel says so.
 
-The tag shows nothing until the video is published. With no AI key set, or once the video has reached its spending limit, it suggests the top of the page the video starts on. Nothing in your code is changed.
+The tag shows nothing until the video is published. With no AI key set, or once the video has reached its spending limit, it suggests the top of the page the video starts on. The AI's cost shows with the spots and is added to the video's cost and to the total on the videos page. Nothing in your code is changed.
+
+While it works, the panel shows a progress bar, the stage it's on and the time left. If no queue worker is running, the videos page, the new-video form and the video's page say so, with the command to start one; the warning goes away by itself once a worker starts.
 
 ### Pages are checked first
 

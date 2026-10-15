@@ -20,9 +20,14 @@ The library reads the published manifest, so production needs only the storage d
 {{-- Always the mobile version --}}
 <x-video-demo::player slug="post-a-job" device="mobile" />
 
+{{-- A slim "How-to video" bar that opens into the video and minimises again --}}
+<x-video-demo::player slug="post-a-job" collapsible />
+
 {{-- A search box that opens the library --}}
 <x-video-demo::search placeholder="How do I…" />
 ```
+
+`collapsible` suits a video placed inside a page, such as above a form: it starts minimised (add `open` to start it open), takes its colours from your page so it fits light and dark designs, and remembers whether each viewer keeps it open. It needs no JavaScript to open and close.
 
 Each published video's page in the studio has this code ready to copy, plus a plain HTML `<video>` tag for pages outside your app.
 
