@@ -2,6 +2,17 @@
 
 Each video's page shows its progress log and, when something fails, what went wrong. Start there.
 
+**View full error** under "What went wrong" opens everything behind it, laid out like Laravel's error page:
+
+- the exception and its stack trace, with the code around each of your app's frames
+- for a step that failed while recording: a screenshot of the page, the step, Playwright's full message, the browser's console errors and failed requests, and the page structure the recorder saw
+- on sample data, any exception your app threw while it was recorded, with its own stack trace
+- the video's settings and your PHP, Laravel and package versions
+
+**Copy as Markdown** copies it all, ready to paste into an issue or an AI chat.
+
+A step that waits for something which never appears, right after a click, often means the click didn't do what the plan expected. Check the screenshot and the failed requests. A form that is sent twice (two scripts both handling its submit), for example, undoes a toggle.
+
 ## A page in your app has a problem, so the video wasn't recorded
 
 The page check opened a page as the chosen user and it failed: an HTTP error such as 403, a redirect to sign-in, a JavaScript error, or no response.
