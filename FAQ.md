@@ -42,7 +42,7 @@ Yes. Sample data uses SQLite, and most migrations run on it unchanged; one that 
 
 ### Can videos have a narrator or music?
 
-Yes, both optional. Claude writes a line for each step, and a voice speaks it: a free local voice after `php artisan video-demo:install-voice`, or your computer's own voice. Music is your own tracks. See [Voice-over and Music](Voice-Over-and-Music).
+Yes, both optional. Claude writes a line for each step, and a voice speaks it: a free local voice after `php artisan video-demo:install-voice`, or your computer's own voice. With an OpenAI, Gemini or ElevenLabs key, their voices are offered too. Music is four built-in tracks, free to use, or your own. See [Voice-over and Music](Voice-Over-and-Music).
 
 ### Does Anthropic speak the voice-over?
 

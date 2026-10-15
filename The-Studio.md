@@ -28,9 +28,15 @@ Describe the flow, or type a few words and press **Complete with AI** (about a c
 
 The estimated cost updates as you change things, and stays in view as you scroll.
 
+## The videos page
+
+Lists every video with its status, length and cost, and the total spent on AI. The total counts every AI request as it happens, including Complete with AI, Improve with AI and ideas, and stays the same when a video is deleted. While a video is being made, the page keeps the total and each row up to date without reloading.
+
 ## The video page
 
 Watch each version, read the plan, follow the progress and see what the video actually cost.
+
+While a video is being made, a bar at the top shows how far along it is and about how long is left. It's an estimate from the video's stage, length and versions, and counts down as it goes.
 
 - **Stop** a video while it is being made: at once if it is still queued, otherwise before its next AI request or by closing the recording browser. You pay only for what was used.
 - **Try again**: with a new plan, or record the same plan again at no AI cost.

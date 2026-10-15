@@ -10,8 +10,13 @@ The voice list only shows voices that work on your machine right now:
 | --- | --- | --- |
 | **Local voices** (Kokoro): ten natural English voices, US and UK | After `php artisan video-demo:install-voice` | Free, on your machine |
 | **This computer's voice**: Samantha, Daniel and others on a Mac; Windows speech; `espeak-ng` on Linux | When your computer has one | Free, meant for drafts |
+| **OpenAI** (`gpt-4o-mini-tts`): Marin, Cedar, Coral, Sage and others | `OPENAI_API_KEY` is set | About $0.015 a minute |
+| **Gemini** (`gemini-3.8-flash-tts`): Kore, Puck, Charon, Sulafat and others | `GEMINI_API_KEY` is set | About $0.014 a minute |
+| **ElevenLabs**: the voices in your account, including your own cloned voices | `ELEVENLABS_API_KEY` is set | About $0.07 a minute |
 
-Your AI provider doesn't matter: Claude (or another model) writes the lines, and the voice speaks them. With only an Anthropic key you can still narrate videos, for free, with the local voices.
+Cloud voices speak in a tone that matches the style's pace (calm, warm or upbeat). What they cost is added to the video's cost and counts toward its spending limit: a voice that would take a video past its limit is left out, and the log says so. Prices are estimates from October 2026, set per provider in `voice.providers.*.price_per_1k_chars`; check your provider's price list. Keys set in Prism's config work too.
+
+Your AI provider doesn't matter: Claude (or another model) writes the lines, and the voice speaks them. Anthropic has no speech output, so with only an Anthropic key you narrate with the free local voices; an OpenAI, Gemini or ElevenLabs key adds theirs.
 
 **Play sample** next to the list speaks a short line in that voice.
 
@@ -34,6 +39,8 @@ It installs the voice next to the recorder's Playwright (about 150 MB, kept out 
 The mixing is done by the package itself; ffmpeg only converts audio and adds the track to the MP4, so a stripped-down ffmpeg works.
 
 ## Music
+
+Four **built-in tracks** are always there: Calm, Upbeat, Corporate and Cinematic. They were composed for the package and are free to use in any video, commercial or not, without credit (CC0). Each is downloaded the first time a video uses it (under 1 MB) and kept; they aren't part of the Composer download. Turn them off with `VIDEO_DEMO_BUILT_IN_MUSIC=false`.
 
 Add your own tracks (MP3, WAV, M4A, OGG or FLAC, up to 50 MB) in the **Music** section of the Styles page, or list files in the config:
 
@@ -63,5 +70,7 @@ A voice or music never stops a video from being made:
 | `music.default` | `VIDEO_DEMO_MUSIC` | The track new videos start with. Empty for none. |
 | `music.volume` | | How loud music is, from 0 to 1 (0.25) |
 | `music.tracks` | | Your own tracks, key => file |
+| `music.builtin` | `VIDEO_DEMO_BUILT_IN_MUSIC` | Offer the four built-in tracks (yes) |
+| `voice.providers.*` | `OPENAI_API_KEY`, `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_MODEL` | Cloud voices: key, model, price and voices |
 
 From code: `VideoDemo::make('…', ['voice' => 'kokoro:af_heart', 'music' => 'brand', 'music_volume' => 0.3])`, with `VideoDemo::voices()` and `VideoDemo::music()` listing what can be chosen. From the command line: `video-demo:generate "…" --voice=kokoro:af_heart --music=brand` (`none` for either turns it off).
