@@ -41,13 +41,14 @@ php artisan video-demo:generate "Show off posting a job" --style=ad --publish
 | --- | --- |
 | `--title=` | The video's title (the AI suggests one otherwise) |
 | `--length=` | Target length in seconds |
-| `--style=` | `clean`, `quick`, `detailed`, `showcase`, `ad`, `spotlight`, or a style of your own |
+| `--style=` | `clean`, `quick`, `detailed`, `showcase`, `ad`, `spotlight`, `promo`, or a style of your own |
 | `--devices=` | `desktop`, `tv`, `tablet`, `mobile`, comma-separated |
 | `--model=`, `--effort=` | The AI model, and its effort (Claude only) |
 | `--start=` | The page to start on, such as `/jobs` |
 | `--as=` | A user type such as `admin` or `member`, `guest`, or a user id or email |
 | `--own-data` | Record on your own local data instead of [sample data](Sample-Data) |
 | `--voice=` | A voice-over, such as `kokoro:af_heart`; `none` for no voice |
+| `--language=` | The language of the titles, captions and voice-over, such as `fr` or `pt-BR`; the language of your app's pages when left out |
 | `--music=` | A background music track's key; `none` for no music |
 | `--max-cost=` | The spending limit in dollars, such as `0.50` |
 | `--max-steps=` | The most steps the plan may have |

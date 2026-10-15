@@ -12,6 +12,7 @@ A style sets how the AI writes a video (its "direction") and how title cards and
 | Product showcase | Shows off what the app does. |
 | Promo ad | Short, punchy, with abstract line art that draws itself on, and words that rise into place. |
 | Spotlight | Dark mode, the camera zooming in on each step, and an outline around what is being used. A polished feature reel. |
+| Promo reel | Like the package's own promo: big two-line headlines (a bold claim, then a muted line) under a numbered label, the app in dark mode with the camera on each step, a brisk pace and upbeat music. |
 
 The **Examples** page in the studio shows the same video in each style.
 
@@ -21,7 +22,7 @@ On the studio's **Styles** page you can edit these or add your own:
 
 - **Direction**: what you tell the AI about tone and pacing.
 - **Theme** of cards and captions: light or dark. **Accent** colour. Captions at the **top** or **bottom**. **Pace**.
-- **Art**: none, or abstract line art on title cards.
+- **Art**: none, abstract line art on title cards, or **bold headlines**: cards and captions as big two-line headlines under a numbered label, like a product promo.
 - **App appearance**: record the app in light or dark mode, for apps that follow the device's setting.
 - **Zoom**: the camera eases in on each button and field as it is used, and pulls back out for captions, title cards and new pages. It is added after recording, so clicks and typing behave exactly as without it.
 - **Highlight**: an outline around what is being used, with the rest of the page dimmed.

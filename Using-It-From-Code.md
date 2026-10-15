@@ -19,6 +19,7 @@ $video = VideoDemo::make('How a manager approves a holiday request', [
     'as' => 'manager',            // a user type, 'guest', or a user id or email
     'sample_data' => true,        // the default; false records on your own local data
     'voice' => 'kokoro:af_heart', // a voice-over; VideoDemo::voices() lists them
+    'language' => 'fr',           // the app's pages' language when left out
     'music' => 'brand',           // a music track; VideoDemo::music() lists them
     'private' => false,
     'queue' => true,              // false makes it now, in this process

@@ -18,7 +18,22 @@ Cloud voices speak in a tone that matches the style's pace (calm, warm or upbeat
 
 Your AI provider doesn't matter: Claude (or another model) writes the lines, and the voice speaks them. Anthropic has no speech output, so with only an Anthropic key you narrate with the free local voices; an OpenAI, Gemini or ElevenLabs key adds theirs.
 
-**Play sample** next to the list speaks a short line in that voice.
+**Play sample** next to the list speaks a short line in that voice, in its language.
+
+### Languages
+
+A video is written and spoken in the language of your app's pages: the `lang` attribute of the start page, read when the pages are checked before planning (as the user the video is recorded as, so a per-user locale counts), or `app.locale` when there is none. The titles, captions, title cards, chapters and voice-over are all in it. Choose another one per video with the **Language** field, `'language' => 'fr'` in `VideoDemo::make()`, or `--language=fr`. Changing the language in **Make it again** makes a new plan, as the old plan's words are in the old language.
+
+The voice list shows only the voices that speak the chosen language:
+
+| Voices | Languages |
+| --- | --- |
+| Local voices (Kokoro) | English only |
+| This computer's voice | Its own: a Mac has voices for about 40 languages, Windows the ones you installed, espeak-ng many |
+| OpenAI, Gemini | Nearly any |
+| ElevenLabs | Nearly any with a multilingual model (the default, `eleven_multilingual_v2`); English with `eleven_turbo_v2` or `eleven_flash_v2` |
+
+A voice that doesn't speak the chosen language is refused. When the language is only found while the video is made (the pages turn out to be in French, say, and the voice speaks English), the video is made without a voice-over and the log says why.
 
 ### Installing the local voice
 
