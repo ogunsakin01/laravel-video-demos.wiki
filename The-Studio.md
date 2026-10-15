@@ -45,6 +45,18 @@ While a video is being made, a bar at the top shows how far along it is and abou
 - **Delete video…** first shows where the video is used: in the library, and every page in your code that shows it, by file and line. Those pages show nothing once it's gone; unpublish instead to keep the recording.
 - **Publish** or **Unpublish** to the library, and copy the **Embed** code once published.
 
+### Where to put it
+
+Once a video is ready, **Suggest where to put it** finds places in your app where people doing that task would see it. It opens the pages the video visits, as the same user and on the same sample data, lists their sections, and the AI picks two or three: the top of the form the video teaches, an empty state the task fills, a help panel beside it. It's one short request, about a cent, added to the video's cost.
+
+Each spot shows:
+
+- **A screenshot** of the page with a card for the video in place, outlined, on a desktop and a phone screen.
+- **Why** it fits, in one sentence.
+- **Where to paste** the player tag: the view and line that show that section, when a view does (text from the database or translation files can't be traced to a line), and the tag to copy.
+
+The tag shows nothing until the video is published. With no AI key set, or once the video has reached its spending limit, it suggests the top of the page the video starts on. Nothing in your code is changed.
+
 ### Pages are checked first
 
 Before planning, the start page is opened as the chosen user; before recording, every page in the plan is. This costs no AI.

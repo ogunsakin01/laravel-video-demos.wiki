@@ -67,7 +67,7 @@ If it fails, the page says why. See [Troubleshooting](Troubleshooting).
 ## After each update
 
 ```bash
-composer require ogunsakin01/laravel-video-demos:^0.15     # the version you want
+composer require ogunsakin01/laravel-video-demos:^0.16     # the version you want
 php artisan video-demo:install
 ```
 
