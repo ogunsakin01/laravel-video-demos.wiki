@@ -45,4 +45,4 @@ The library's player picks the version that suits the viewer's screen. Sizes and
 
 Videos play faster than they were recorded, which makes clicks, typing and page changes snappy. Captions, title cards and pauses are held longer while recording, so they stay up long enough to read.
 
-Choose 1× (real time), 1.25×, 1.5×, 2× or 3× for each video: in the form, with `--speed=1.5`, or when you record the same plan again, which costs nothing. New videos start at `VIDEO_DEMO_SPEED`, 2× unless you change it.
+Choose 1× (real time), 1.25×, 1.5×, 2× or 3× for each video: in the form, with `--speed=1.5`, or when you record the same plan again, which costs nothing. New videos start at `VIDEO_DEMO_SPEED`, 1× unless you change it. At 1× the cursor, typing and scrolling move at a person's pace. Time spent waiting on your app (pages loading, the network settling after a click) is cut out at any speed, except while the voice-over is speaking, so a click goes straight to its result.

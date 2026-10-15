@@ -63,7 +63,7 @@ Before planning, the start page is opened as the chosen user; before recording, 
 ## Other pages
 
 - **Videos**: every video with its status, length and cost. Tick several to publish, unpublish or delete them together. Deleting shows where each is used first.
-- **Ideas**: the AI reads your routes and suggests the videos your users most need. **Make this video** fills in the form. Ideas are saved; **Suggest more** adds to them, **Replace all** starts over. About a cent or two.
+- **Ideas**: the AI reads your routes and suggests the videos your users most need, each for the type of user who does it (from your roles and the routes' middleware). **Make this video** fills in the form, including who it is recorded as. Ideas are saved; **Suggest more** adds to them, **Replace all** starts over. About a cent or two.
 - **Examples**: the same short video in each built-in style, to compare them. Streamed from GitHub; turn the page off with `VIDEO_DEMO_EXAMPLES=false`.
 - **Styles**: edit the built-in styles or add your own. See [Styles and Screens](Styles-and-Screens).
 - **Requested by users**: searches in your library that found nothing. Click one to start a video.

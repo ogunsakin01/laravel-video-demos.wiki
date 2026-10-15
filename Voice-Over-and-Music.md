@@ -30,7 +30,7 @@ It installs the voice next to the recorder's Playwright (about 150 MB, kept out 
 
 ## How a narrated video is made
 
-1. **The lines.** While planning, the AI writes one short spoken line for the steps that matter, in the style's tone, adding to what is on screen rather than reading captions out. If you add a voice to a video that already has a plan, a single cheaper request writes the lines for that plan instead.
+1. **The lines.** While planning, the AI writes one short spoken line for the steps that matter, in the style's tone, the way a colleague talks you through a screen: contractions, varied lengths, no stock phrases, each line following on from the last, and silence where nothing needs saying. OpenAI and ElevenLabs voices hear the lines around each one, so the narration flows as one, and every line is levelled to the same loudness. If you add a voice to a video that already has a plan, a single cheaper request writes the lines for that plan instead.
 2. **The clips.** Each line is spoken before recording, so its exact length is known. Clips are saved by voice and text: recording the same plan again doesn't speak them again.
 3. **The recording.** Each step waits until its line is finished, at any playback speed. A narrated video can come out a little longer than its target.
 4. **The sound track.** Each clip is placed where its step starts. The music loops or is trimmed to the video's length, fades in and out, and drops to a quarter of its volume while the voice speaks.

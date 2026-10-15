@@ -7,6 +7,7 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | `video-demo:install` | Set up or upgrade: config, migrations, the recorder's browser, the sample database. See [Installation](Installation). |
 | `video-demo:generate "<description>"` | Make a video. Waits for it, printing an estimated cost first; exits non-zero if it fails. |
 | `video-demo:suggest` | Ideas for the videos worth making first (`--replace` starts over) |
+| `video-demo:work` | Make several videos at once: runs that many workers for the package's queue (`--workers=N`, 2 by default; `--stop-when-empty`) |
 | `video-demo:list` | Every video, with its status and cost |
 | `video-demo:publish <slug>` | Publish to the library (`--unpublish` takes it out) |
 | `video-demo:refresh` | Record every published video again from its plan, at no AI cost |

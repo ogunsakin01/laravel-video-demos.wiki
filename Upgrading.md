@@ -1,12 +1,12 @@
 # Upgrading
 
-1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.12, 0.13…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.12` to 0.13.
+1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.13, 0.14…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.13` to 0.14.
 
    ```bash
-   composer require ogunsakin01/laravel-video-demos:^0.13
+   composer require ogunsakin01/laravel-video-demos:^0.14
    ```
 
-   Patch releases (0.13.0 to 0.13.1) arrive with a normal `composer update`.
+   Patch releases (0.14.0 to 0.14.1) arrive with a normal `composer update`.
 
 2. **Run the install command again.**
 
@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.14**: run `php artisan video-demo:install` for the new column. Videos play at 1× by default now that waits are cut out: if you published the config, change the `speed` default from 2 to 1 (or set `VIDEO_DEMO_SPEED=1`). Use `php artisan video-demo:work` to make several videos at once. Apps that extend `Encoder::encode()` need its new last parameter, `?Timeline $timeline = null`.
 - **0.13**: run `php artisan video-demo:install` for the new column behind **View full error**, then restart your queue worker.
 - **0.12.1**: built-in music tracks are downloaded from GitHub when jsDelivr is down.
 - **0.12**: run `php artisan video-demo:install` for the new spending table; what you have spent so far is carried over. Cloud voices appear when an OpenAI, Gemini or ElevenLabs key is set, and four [built-in music tracks](Voice-Over-and-Music#music) are offered.

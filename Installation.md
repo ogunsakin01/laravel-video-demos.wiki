@@ -39,8 +39,10 @@ VIDEO_DEMO_LOGIN_AS=demo@example.com
 Videos take minutes, so they run in a queue job. Start a worker for the package's own queue connection:
 
 ```bash
-php artisan queue:work video-demo
+php artisan video-demo:work
 ```
+
+It runs two workers, so two videos are made at once (`--workers=4`, or `VIDEO_DEMO_WORKERS`, for more), restarts any that stop, and stops them all on Ctrl+C. Each video opens its own browser on its own copy of the sample database, so they don't get in each other's way, but each needs memory and CPU, and your app must answer several requests at once: Herd, Valet, Sail and Octane do; with `php artisan serve`, set `PHP_CLI_SERVER_WORKERS=4` or more. In production-like setups, run `php artisan queue:work video-demo` under Supervisor with `numprocs` set to the number you want.
 
 The `video-demo` connection is a copy of your default queue connection with a `retry_after` of two hours. Without it, a video taking longer than your queue's `retry_after` (90 seconds in a new Laravel app) would be started a second time, and paid for twice. Your other workers don't pick these jobs up.
 

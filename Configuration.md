@@ -18,7 +18,7 @@ Everything is in `config/video-demo.php`, with comments. `video-demo:install` pu
 | `recorder.check_pages` | | Check pages before planning and recording (on by default) |
 | `recorder.channel` | `VIDEO_DEMO_BROWSER_CHANNEL` | `chrome` to record with installed Chrome, for apps that play MP4 |
 | `recorder.ffmpeg` | `VIDEO_DEMO_FFMPEG` | The ffmpeg to run |
-| `recorder.speed` | `VIDEO_DEMO_SPEED` | How much faster videos play than they were recorded (2) |
+| `recorder.speed` | `VIDEO_DEMO_SPEED` | How much faster videos play than they were recorded (1) |
 | `sample_data.default` | `VIDEO_DEMO_SAMPLE_DATA` | Whether new videos record on [sample data](Sample-Data) (yes) |
 | `sample_data.seeders` | | The seeders that fill the sample database |
 | `queue.connection`, `queue.retry_after` | `VIDEO_DEMO_QUEUE_CONNECTION` | The queue videos run on; empty uses the package's own |
