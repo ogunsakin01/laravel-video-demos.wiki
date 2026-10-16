@@ -28,7 +28,7 @@ php artisan video-demo:clean             # raw recordings, temporary files, file
 php artisan video-demo:clean --browser   # also the Playwright install (video-demo:install puts it back)
 ```
 
-Finished videos, the current sample database and the library are never touched. Production needs only the published videos on the storage disk.
+Finished videos, their copies (GIF, square, vertical) and "Where to put it" pictures, the current sample database and the library are never touched, nor is anything a video is using while it's being made, checked or placed. Production needs only the published videos on the storage disk.
 
 ## `video-demo:generate`
 
