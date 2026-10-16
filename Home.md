@@ -21,7 +21,7 @@ The library, where your users watch them:
 
 | Desktop | Mobile |
 | --- | --- |
-| [![The library on desktop](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour.gif?v=561f21b)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour.mp4?v=561f21b) | [![The library on mobile](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour-mobile.gif?v=561f21b)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour-mobile.mp4?v=561f21b) |
+| [![The library on desktop](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour.gif?v=5616e73)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour.mp4?v=5616e73) | [![The library on mobile](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour-mobile.gif?v=5616e73)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour-mobile.mp4?v=5616e73) |
 
 ## Where to start
 
