@@ -13,9 +13,9 @@ php artisan video-demo:install
 
 ## See it
 
-[![Laravel Video Demos in dark mode: describe a flow, and the AI plans and records it](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/promo.gif)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/social/laravel-video-demos-promo.mp4)
+[![Laravel Video Demos in dark mode: describe a flow, and the AI plans and records it](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/promo.gif?v=c0742c2)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/social/laravel-video-demos-promo.mp4?v=c0742c2)
 
-[Full video (MP4, about three minutes)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/social/laravel-video-demos-promo.mp4): describing a video, the cost, sample data, checking that videos still work, editing a plan, help on each page, other languages, downloads, your logo and watch counts.
+[Full video (MP4, about three minutes)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/social/laravel-video-demos-promo.mp4?v=c0742c2): describing a video, the cost, sample data, checking that videos still work, editing a plan, help on each page, other languages, downloads, your logo and watch counts.
 
 The library, where your users watch them:
 
