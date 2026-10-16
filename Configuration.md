@@ -1,6 +1,6 @@
 # Configuration
 
-Everything is in `config/video-demo.php`, with comments. `video-demo:install` publishes it. New settings work without being in your published copy.
+Everything is in the package's `config/video-demo.php`, with comments, and most of it can be set in `.env`. `video-demo:install` doesn't copy it into your app: a copy keeps your app on that version's defaults, so new styles and models added in an upgrade never reach it. To change more than `.env` allows, publish it with `php artisan vendor:publish --tag=video-demo-config`, and copy new parts across after upgrades; `video-demo:install` lists what your copy is missing.
 
 ## The settings you are most likely to change
 

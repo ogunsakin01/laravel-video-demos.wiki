@@ -9,7 +9,7 @@ php artisan video-demo:install
 
 | Step | What it does | Skip with |
 | --- | --- | --- |
-| Config | Publishes `config/video-demo.php`. An existing one is left alone. | |
+| Config | Leaves the config in the package, set from `.env`. When your app has an older copy of it, says what that copy is missing. | |
 | Migrations | Runs the package's own migrations only, never your app's pending ones. | |
 | Recorder | Installs Playwright and Chromium into `storage/video-demo/recorder`, and checks that ffmpeg runs. | `--no-browser` |
 | Sample database | Builds the [sample database](Sample-Data) from your migrations and seeders, with a user of each type. If it can't be built, you get a warning and everything else still works. | `--no-sample-data` |

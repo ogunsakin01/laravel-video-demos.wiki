@@ -6,12 +6,12 @@ A style sets how the AI writes a video (its "direction") and how title cards and
 
 | Style | Feel |
 | --- | --- |
-| Clean walkthrough | Calm and clear. A title card, a short caption for each part, a closing card. |
-| Quick tip | As short as it can be. No title cards. |
-| Detailed tutorial | Explains each step and why. |
-| Product showcase | Shows off what the app does. |
-| Promo ad | Short, punchy, with abstract line art that draws itself on, and words that rise into place. |
-| Spotlight | Dark mode, the camera zooming in on each step, and an outline around what is being used. A polished feature reel. |
+| Clean walkthrough | Calm and clear. A title card, a short caption for each part, a closing card. An outline shows what is being used. |
+| Quick tip | As short as it can be. No title cards. An outline shows what is being used. |
+| Detailed tutorial | Explains each step and why, with an outline around what is being used. |
+| Product showcase | Shows off what the app does: two-line captions naming what the viewer gains, the camera on each step, an outline around what is being used, and the Corporate track. |
+| Promo ad | Short, punchy, in light mode, with abstract line art that draws itself on, words that rise into place, the camera on each step, an outline around what is being used, and the Upbeat track. |
+| Spotlight | Dark mode, the camera zooming in on each step, and an outline around what is being used. A polished feature reel, with two-line captions naming the benefit. |
 | Promo reel | Like the package's own promo: big two-line headlines (a bold claim, then a muted line) under a numbered label, the app in dark mode with the camera on each step, a brisk pace and upbeat music. |
 
 The **Examples** page in the studio shows the same video in each style.
