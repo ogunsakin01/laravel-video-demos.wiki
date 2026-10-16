@@ -1,5 +1,12 @@
 # The Library
 
+
+| Desktop | Mobile |
+| --- | --- |
+| [![The library on desktop](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour.gif)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour.mp4) | [![The library on mobile](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour-mobile.gif)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/library-tour-mobile.mp4) |
+
+The tour shows videos inside your app, help on each page, searching, each screen size, a video in French, and asking for a video that is missing. Click a preview for the full MP4.
+
 Your users watch videos in the library:
 
 | Library | Address | Shows |
