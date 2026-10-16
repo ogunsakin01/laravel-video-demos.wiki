@@ -18,7 +18,7 @@ This plays each published video's steps in a browser, as fast as they go, withou
 | `--fix` | For each broken video, ask the AI for a new plan, record it, and publish it again if it was published. This costs what a new plan costs. |
 | `--json` | Print the result as JSON |
 
-`--changed` knows which code a video depends on: each new plan notes the files the AI read while planning, and the controllers or route files behind the pages the video opens. Videos planned before v0.17.0 have no list yet, so they are always checked; planning them again gives them one.
+`--changed` knows which code a video depends on: each new plan notes the files the AI read while planning, and the controllers or route files behind the pages the video opens. Videos planned before v0.17.0 have no list yet, so they are matched on the controllers and route files behind their pages, or always checked when none are known; planning them again gives them the full list, views included.
 
 The check signs in through the studio, so it runs where the studio is enabled, with the app running at `APP_URL`. Videos on [sample data](Sample-Data) are checked on a fresh copy of the sample database, with the records the AI added for them.
 
@@ -60,6 +60,83 @@ jobs:
 ```
 
 The studio's database (the `video_demo_videos` table) must hold the videos, so CI needs a copy of it: commit a SQLite database for the studio, or point CI at a shared one. Without it there is nothing to check.
+
+## On deploy
+
+Keep the library in step with the app by recording again the videos a change touched, each time you deploy:
+
+```bash
+php artisan video-demo:refresh --changed=<the commit deployed before> --fix --json
+```
+
+- `--changed` records only the published videos made from code that changed since that commit. They're recorded again from their plans, at no AI cost, and published again.
+- A video whose code isn't known at all is skipped, saying so, rather than recorded after every change. That's a video planned before v0.17.0 whose pages have no controller or route file. Record it once with `video-demo:refresh <slug>`, or plan it again to note its code.
+- `--fix` handles a video whose plan no longer works, such as when a button was renamed. The AI makes it a new plan, and it is recorded and published. This costs what a new plan costs, within each video's spending limit (`VIDEO_DEMO_MAX_COST`).
+- It exits non-zero when a video still can't be made, so the job fails and you hear about it. Open that video in the studio to fix it.
+
+A GitHub Actions workflow that runs after each push to `main`:
+
+```yaml
+name: Update videos
+
+on:
+  push:
+    branches: [main]
+
+concurrency: videos   # one run at a time; a newer push waits
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:8000
+      VIDEO_DEMO_STUDIO: true
+      # The studio's database: shared, so the new versions are kept.
+      DB_CONNECTION: mysql
+      DB_HOST: ${{ secrets.STUDIO_DB_HOST }}
+      DB_DATABASE: ${{ secrets.STUDIO_DB_DATABASE }}
+      DB_USERNAME: ${{ secrets.STUDIO_DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.STUDIO_DB_PASSWORD }}
+      # The disk production plays the videos from.
+      VIDEO_DEMO_DISK: s3
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
+      AWS_BUCKET: ${{ secrets.AWS_BUCKET }}
+      # Only used by --fix and suggest.
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      VIDEO_DEMO_MAX_COST: 0.50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # so git can compare with the commit before
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan video-demo:install
+      - run: php artisan serve --port=8000 &
+      - run: php artisan video-demo:refresh --changed=${{ github.event.before }} --fix --json
+      # Optional: ideas for videos worth making, such as for new pages.
+      - run: php artisan video-demo:suggest --json
+```
+
+What the job needs:
+
+- **The studio's database**, shared with where you make videos, such as a small hosted MySQL or Postgres database. A SQLite file committed to the repository works for checks, but the job's new versions would be lost when it ends.
+- **The disk production reads**, such as S3 or R2 (see [The Library](The-Library#publishing-to-production)), so republished videos reach your users.
+- **An AI key**, only for `--fix` and `suggest`. Without one, leave out `--fix`: broken videos then fail the job instead of being planned again.
+- **The app running**, on [sample data](Sample-Data) or the job's own database, as when you make videos locally.
+
+To record after your deploy job instead, add `needs: deploy` to the job. A push that changed no video's code records nothing and costs nothing. On a branch's first push GitHub has no commit before it; use `--changed=HEAD~1` there, or leave `--changed` out to record every published video.
+
+**New videos** for new pages or flows aren't made on their own, as each one costs money and is yours to choose. The optional `suggest` step adds ideas to the studio's **Ideas** page for a few cents, from your app's routes and the videos you already have; make the ones you want from there.
 
 ## Edit a plan by hand
 

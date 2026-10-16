@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.17.8**: nothing to run. `video-demo:refresh` takes `--changed`, `--fix` and `--json`, for [updating videos on deploy](Keeping-Videos-Up-To-Date#on-deploy).
 - **0.17.7**: nothing to run. **Delete…** moved to the top of a video's page.
 - **0.17.6**: run `php artisan video-demo:install`. A `config/video-demo.php` nobody edited is removed; an edited one now gets every new setting from the package, with yours still winning. Set a built-in style, model or device to `false` in your copy to turn it off.
 - **0.17.5**: run `php artisan video-demo:install`. It adds Promo reel (and Spotlight) where an older copy of the config kept them out, and gives the built-in styles you haven't changed their new look: an outline around what is being used in every style, and the camera, music and two-line captions in Product showcase and Promo ad.

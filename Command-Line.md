@@ -10,7 +10,7 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | `video-demo:work` | Make several videos at once: runs that many workers for the package's queue (`--workers=N`, 2 by default; `--stop-when-empty`) |
 | `video-demo:list` | Every video, with its status and cost |
 | `video-demo:publish <slug>` | Publish to the library (`--unpublish` takes it out) |
-| `video-demo:refresh` | Record every published video again from its plan, at no AI cost |
+| `video-demo:refresh` | Record published videos again from their plans, at no AI cost (`--changed=<ref>` only those made from changed code, `--fix` a new plan when one no longer works, `--json`). See [On deploy](Keeping-Videos-Up-To-Date#on-deploy) |
 | `video-demo:verify` | Check that videos still work after a change, without recording them or using AI (`--changed=origin/main`, `--fix`). See [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date). |
 | `video-demo:translate <slug> <languages…>` | Make a video in other languages from its plan (`--voice=`, `--publish`, `--queue`). See [Other Languages](Other-Languages). |
 | `video-demo:export <slug>` | A GIF, square or vertical copy (`--format=gif\|square\|vertical`, `--device=`, `--out=`). See [Styles and Screens](Styles-and-Screens#gif-square-and-vertical-copies). |
