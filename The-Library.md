@@ -84,15 +84,45 @@ Only daily totals are kept, in the `video_demo_stats` table: no cookies, IP addr
 
 ## Publishing to production
 
-Videos are made locally but watched in production, so both must reach the same files. Use a shared disk, such as S3 or R2:
+There is no separate step to send a video to production. **Publish** in the studio writes the video's files and the list of published videos (`manifest.json`) to the storage disk, and production's library reads that same disk. Set up a disk both machines reach once, and every video you publish after that appears in production without a deploy.
 
-```dotenv
-VIDEO_DEMO_DISK=s3
-```
+### Once
 
-- Videos on a local disk (such as `public`) are linked by path, `/storage/video-demo/…`, so they play at whatever address the app is opened at.
-- Disks on another host, such as S3 or a CDN, keep their full address.
-- Private videos get temporary links on disks that support them. On a public disk, anyone with a private video's address can open it, so use a private bucket for private videos.
+1. **Install the package in your app as usual**, so it ships with your deploys, and run `php artisan migrate` in production. Production doesn't need Node, ffmpeg or an AI key. The studio stays off there (it is on only when `APP_ENV` is `local`), and the library is on at `/help/videos` and `/admin/videos`. Production's tables hold only requests for videos and, if you turn them on, watch counts.
+2. **Use a shared disk, with the same bucket and keys in both `.env` files**, on your machine and in production:
+
+   ```dotenv
+   VIDEO_DEMO_DISK=s3
+   AWS_ACCESS_KEY_ID=...
+   AWS_SECRET_ACCESS_KEY=...
+   AWS_DEFAULT_REGION=...
+   AWS_BUCKET=...
+   AWS_URL=https://videos.example.com   # the bucket's public address, or your CDN's (needed for R2)
+   AWS_ENDPOINT=...                     # for R2 and other S3-compatible storage
+   ```
+
+   The default disk, `public`, is a folder on whichever machine published the video. With it, videos you publish on your laptop stay on your laptop and the production library stays empty.
+3. **Let viewers' browsers read public videos.** Public videos are linked by the disk's address (`AWS_URL`), so the bucket must serve them: a public bucket, R2's public domain, or a CDN in front. Private videos get links that last two hours on disks that support them, such as S3 and R2, so a private bucket works for them. On a disk without such links, anyone with a private video's address can open it.
+4. If production caches its config, run `php artisan config:clear` (or `config:cache` again) after changing `.env`.
+
+### Each video
+
+1. Make it in the studio on your machine, choose **Public** or **Private (staff)** under **Library** (in More options on New video, or in the video's **Details**), and press **Publish**.
+2. Production shows it within 5 minutes, how long it caches the manifest (`library.cache_seconds`).
+3. Its addresses: `https://your-app.com/help/videos/{slug}` for a public video, `/admin/videos/{slug}` for a private one, and the lists at `/help/videos` and `/admin/videos`.
+
+Each version is published under a new file name, so viewers and CDNs never get an old cut. **Unpublish** takes the video out of the manifest.
+
+`<x-video-demo::player slug="…" />` and `<x-video-demo::help />` in your pages are code, so they reach production with your next deploy. After that, publishing a new version updates what they play without one.
+
+### Where files are linked from
+
+- On a disk on the app's own server (such as `public`), videos are linked by path, `/storage/video-demo/…`, so they play at whatever address the app is opened at.
+- On a disk somewhere else, such as S3 or a CDN, they keep the disk's full address.
+
+### Seeing production from your studio
+
+Set the same `VIDEO_DEMO_REQUESTS_TOKEN` in both `.env` files and `VIDEO_DEMO_PRODUCTION_URL=https://your-app.com` on your machine. The studio then shows the videos users asked for, the searches that found nothing and, with `VIDEO_DEMO_STATS=true` in production, how each video is watched. To keep published videos in step with your code, see [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date).
 
 ## After a redesign
 
