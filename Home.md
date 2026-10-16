@@ -17,6 +17,10 @@ php artisan video-demo:install
 
 [Full video (MP4, about three minutes)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/social/laravel-video-demos-promo.mp4?v=c0742c2): describing a video, the cost, sample data, checking that videos still work, editing a plan, help on each page, other languages, downloads, your logo and watch counts.
 
+The studio, where you make them:
+
+[![The studio: describe a video, choose its screens, style and spending limit, then review and publish it](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/studio-tour.gif?v=5616e73)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/studio-tour.mp4?v=5616e73)
+
 The library, where your users watch them:
 
 | Desktop | Mobile |

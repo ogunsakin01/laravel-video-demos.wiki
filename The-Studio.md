@@ -8,6 +8,10 @@ On a developer's machine the studio is open. Anywhere else it is enabled, such a
 Gate::define('viewVideoDemoStudio', fn ($user) => $user->isAdmin());
 ```
 
+[![The studio: describe a video, choose its screens, style and spending limit, then review and publish it](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/studio-tour.gif?v=5616e73)](https://raw.githubusercontent.com/ogunsakin01/laravel-video-demos/main/docs/studio-tour.mp4?v=5616e73)
+
+The tour shows describing a video, choosing its screens, style and spending limit, then reviewing the plan and publishing it. Click the preview for the full MP4.
+
 ## New video
 
 Describe the flow, or type a few words and press **Complete with AI** (about a cent). Then choose:
