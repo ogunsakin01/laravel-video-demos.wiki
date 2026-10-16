@@ -36,12 +36,14 @@ Lists every video with its status, length and cost, and the total spent on AI. T
 
 Watch each version, read the plan, follow the progress and see what the video actually cost.
 
+The sections below the video fold to their title and a one-line summary, such as "3 places suggested, all fit" or "Step 10 no longer works", so the page stays short. Open the ones you need; the page remembers which you opened. A section that needs you opens by itself: while it's working, when it failed, or when its form has an error.
+
 While a video is being made, a bar at the top shows how far along it is and about how long is left. It's an estimate from the video's stage, length and versions, and counts down as it goes.
 
 - **Stop** a video while it is being made: at once if it is still queued, otherwise before its next AI request or by closing the recording browser. You pay only for what was used.
 - **View full error** on a failed video: the stack trace with code, a screenshot of the page the recording stopped on, the browser's errors and failed requests, and your app's own exceptions on sample data. See [Troubleshooting](Troubleshooting).
 - **Try again**: with a new plan, or record the same plan again at no AI cost.
-- **Make it again** (under Details): the same fields as the New video form, and one button. **Improve with AI** rewrites the description from how the video went (its plan, the steps that failed, its length), and from what you say should be better, if anything. It lists each change and why, and only fills in the form. With **Ask the AI for a new plan** off, the same plan is recorded again for free, with your new style, versions, speed or limit. Turn it on for a new plan; it turns on by itself when you change the description, length, user, start page, data or model.
+- **Make it again**: the same fields as the New video form, and one button. **Improve with AI** rewrites the description from how the video went (its plan, the steps that failed, its length), and from what you say should be better, if anything. It lists each change and why, and only fills in the form. With **Ask the AI for a new plan** off, the same plan is recorded again for free, with your new style, versions, speed or limit. Turn it on for a new plan; it turns on by itself when you change the description, length, user, start page, data or model.
 - **Delete video…** first shows where the video is used: in the library, and every page in your code that shows it, by file and line. Those pages show nothing once it's gone; unpublish instead to keep the recording.
 - **Publish** or **Unpublish** to the library, and copy the **Embed** code once published.
 - **Plan**: every step, editable. Reword a caption or a voice-over line, fix a button's name, reorder or remove steps, then **Save and record it again** for free. See [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date#edit-a-plan-by-hand).

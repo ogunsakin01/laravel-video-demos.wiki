@@ -3,7 +3,7 @@
 1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.13, 0.14…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.13` to 0.14.
 
    ```bash
-   composer require ogunsakin01/laravel-video-demos:^0.16
+   composer require ogunsakin01/laravel-video-demos:^0.17
    ```
 
    Patch releases (0.14.0 to 0.14.1) arrive with a normal `composer update`.
@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.17.1**: a video's page folds its sections to a one-line summary each, and **Where to put it** shows the tag once. Nothing to run.
 - **0.17**: run `php artisan video-demo:install` for the new columns and table and the GIF encoder, then restart your queue worker. Publish videos again (or run `video-demo:refresh`) for `<x-video-demo::help />` to list them on their pages. Apps that extend `Recorder::run()` need its new return type, `string`; apps that extend `Encoder::frames()` or `Encoder::join()` need their new last parameter, `?int $fps = null`.
 - **0.16**: run `php artisan video-demo:install` for the new column behind **Where to put it**, then restart your queue worker (finding spots runs on the package's queue).
 - **0.15**: run `php artisan video-demo:install` for the new columns (a video's language) and the Promo reel style, then restart your queue worker. Videos are now written in the language of your app's pages: check a video's Language if your pages carry a `lang` you don't want it in. Apps that call `Voices::flush()` in tests can pass each voice's language as a second argument.
