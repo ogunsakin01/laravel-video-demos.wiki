@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.17.3**: restart your queue worker. A translation's recording is now a queued job of its own. The studio's `regenerate` and `rerecord` routes are gone; `VideoDemo::rerecord()` stays.
 - **0.17.2**: fixes, nothing to run. Secrets are hidden in everything sent to the AI, and `video-demo:clean` keeps a video's copies, spot pictures and the sample databases in use.
 - **0.17.1**: a video's page folds its sections to a one-line summary each, and **Where to put it** shows the tag once. Nothing to run.
 - **0.17**: run `php artisan video-demo:install` for the new columns and table and the GIF encoder, then restart your queue worker. Publish videos again (or run `video-demo:refresh`) for `<x-video-demo::help />` to list them on their pages. Apps that extend `Recorder::run()` need its new return type, `string`; apps that extend `Encoder::frames()` or `Encoder::join()` need their new last parameter, `?int $fps = null`.
