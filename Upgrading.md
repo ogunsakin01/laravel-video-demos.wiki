@@ -30,7 +30,8 @@
 
 ## Notes for particular versions
 
-- **0.17.5**: run `php artisan video-demo:install`. It adds Promo reel (and Spotlight) where an older copy of the config kept them out, and gives the built-in styles you haven't changed their new look: an outline around what is being used in every style, and the camera, music and two-line captions in Product showcase and Promo ad. If you have a `config/video-demo.php` you never edited, delete it: install no longer copies it, and an old copy hides new settings.
+- **0.17.6**: run `php artisan video-demo:install`. A `config/video-demo.php` nobody edited is removed; an edited one now gets every new setting from the package, with yours still winning. Set a built-in style, model or device to `false` in your copy to turn it off.
+- **0.17.5**: run `php artisan video-demo:install`. It adds Promo reel (and Spotlight) where an older copy of the config kept them out, and gives the built-in styles you haven't changed their new look: an outline around what is being used in every style, and the camera, music and two-line captions in Product showcase and Promo ad.
 - **0.17.4**: nothing to run; only the package's own tests changed.
 - **0.17.3**: restart your queue worker. A translation's recording is now a queued job of its own. The studio's `regenerate` and `rerecord` routes are gone; `VideoDemo::rerecord()` stays.
 - **0.17.2**: fixes, nothing to run. Secrets are hidden in everything sent to the AI, and `video-demo:clean` keeps a video's copies, spot pictures and the sample databases in use.

@@ -1,6 +1,16 @@
 # Configuration
 
-Everything is in the package's `config/video-demo.php`, with comments, and most of it can be set in `.env`. `video-demo:install` doesn't copy it into your app: a copy keeps your app on that version's defaults, so new styles and models added in an upgrade never reach it. To change more than `.env` allows, publish it with `php artisan vendor:publish --tag=video-demo-config`, and copy new parts across after upgrades; `video-demo:install` lists what your copy is missing.
+Everything is in the package's `config/video-demo.php`, with comments, and most of it can be set in `.env`. To change more, publish it with `php artisan vendor:publish --tag=video-demo-config` and keep only what you change, or all of it.
+
+Your copy is laid over the package's config: every setting in it wins, and anything it doesn't have comes from the package. So styles, models and devices added in an upgrade reach your app without touching your copy. Plain lists, such as middleware, are yours alone. To turn off a built-in style, model or device, set it to `false`:
+
+```php
+'styles' => [
+    'promo' => false,
+],
+```
+
+Older versions of `video-demo:install` made a copy in every app. Install now removes such a copy when nobody edited it, and says so.
 
 ## The settings you are most likely to change
 
