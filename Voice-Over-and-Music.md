@@ -41,7 +41,7 @@ A voice that doesn't speak the chosen language is refused. When the language is 
 php artisan video-demo:install-voice        # or: php artisan video-demo:install --with-voice
 ```
 
-It installs the voice next to the recorder's Playwright (about 150 MB, kept out of git) and downloads its model once (about 100 MB) into your user cache folder, outside every project and shared by them. `php artisan video-demo:clean --voice` removes both.
+It installs the voice next to the recorder's Playwright (about 150 MB, kept out of git) and downloads its model once (about 330 MB, the full model: the compressed one sounds more robotic) into your user cache folder, outside every project and shared by them. On a teammate's machine or in CI, `video-demo:install` adds it by itself once your videos or styles use a local voice. `php artisan video-demo:clean --voice` removes both.
 
 ## How a narrated video is made
 

@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.17.10**: nothing to run where you make videos. The local voices use the full model now, which sounds more natural; it downloads once (about 330 MB) the first time a video uses one, or when you run `php artisan video-demo:install-voice` again. Lines spoken before are spoken again the next time their video is recorded. If you update videos on deploy, add the voice cache step to your workflow (see [On deploy](Keeping-Videos-Up-To-Date#on-deploy)): `video-demo:refresh` now fails a video whose voice isn't available rather than publishing it silent.
 - **0.17.9**: nothing to run. Only the package's description and the notes for AI assistants changed.
 - **0.17.8**: nothing to run. `video-demo:refresh` takes `--changed`, `--fix` and `--json`, for [updating videos on deploy](Keeping-Videos-Up-To-Date#on-deploy).
 - **0.17.7**: nothing to run. **Delete…** moved to the top of a video's page.

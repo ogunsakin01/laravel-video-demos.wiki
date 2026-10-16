@@ -79,7 +79,7 @@ Playwright's Chromium can't play MP4. Set `VIDEO_DEMO_BROWSER_CHANNEL=chrome`.
 
 ## The voice-over couldn't be made
 
-The video is still made, silent, and the log says why. "The local voice is not installed": run `php artisan video-demo:install-voice`. The voice list only offers voices that work on your machine, so pick one from it again after moving a project.
+The video is still made, silent, and the log says why. "The local voice is not installed": run `php artisan video-demo:install-voice`. `video-demo:refresh` stops instead, so a deploy never publishes a video without its voice. The voice list only offers voices that work on your machine, so pick one from it again after moving a project.
 
 ## Play sample or Play shows an error
 

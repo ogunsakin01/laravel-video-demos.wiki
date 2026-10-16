@@ -14,7 +14,7 @@ php artisan video-demo:install
 | Recorder | Installs Playwright and Chromium into `storage/video-demo/recorder`, and checks that ffmpeg runs. | `--no-browser` |
 | Sample database | Builds the [sample database](Sample-Data) from your migrations and seeders, with a user of each type. If it can't be built, you get a warning and everything else still works. | `--no-sample-data` |
 | Queue | Restarts queue workers, so they run the new code. | |
-| Local voice | Only with `--with-voice`: the free local voice for [voice-overs](Voice-Over-and-Music), about 250 MB once. Or run `php artisan video-demo:install-voice` any time. | |
+| Local voice | With `--with-voice`, or by itself when a video or style here already uses it (as on a teammate's machine or in CI): the free local voice for [voice-overs](Voice-Over-and-Music), about 500 MB once. Or run `php artisan video-demo:install-voice` any time. | |
 
 ## Your `.env`
 

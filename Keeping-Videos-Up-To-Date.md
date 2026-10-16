@@ -52,8 +52,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # The local voice's model, kept between runs so it is downloaded once.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/video-demo
+          key: video-demo-voice-1
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate
+      # Also installs the local voice when your videos or styles use one.
       - run: php artisan video-demo:install
       - run: php artisan serve --port=8000 &
       - run: php artisan video-demo:verify --changed=origin/main --json
@@ -107,6 +113,9 @@ jobs:
       AWS_BUCKET: ${{ secrets.AWS_BUCKET }}
       # Only used by --fix and suggest.
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Only if your videos use their voices.
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       VIDEO_DEMO_MAX_COST: 0.50
     steps:
       - uses: actions/checkout@v4
@@ -118,8 +127,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # The local voice's model, kept between runs so it is downloaded once.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/video-demo
+          key: video-demo-voice-1
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate
+      # Also installs the local voice when your videos or styles use one.
       - run: php artisan video-demo:install
       - run: php artisan serve --port=8000 &
       - run: php artisan video-demo:refresh --changed=${{ github.event.before }} --fix --json
@@ -133,6 +148,7 @@ What the job needs:
 - **The disk production reads**, such as S3 or R2 (see [The Library](The-Library#publishing-to-production)), so republished videos reach your users.
 - **An AI key**, only for `--fix` and `suggest`. Without one, leave out `--fix`: broken videos then fail the job instead of being planned again.
 - **The app running**, on [sample data](Sample-Data) or the job's own database, as when you make videos locally.
+- **The voices your videos use.** `video-demo:install` adds the free local voice when a video or style uses it, and the cache step keeps its model between runs. For OpenAI, Gemini or ElevenLabs voices, add that key. A video whose voice isn't available fails the job, saying how to get it, rather than being published without its voice. A computer's own voice, such as macOS "Samantha", isn't on the runner: choose a local or cloud voice for those videos.
 
 To record after your deploy job instead, add `needs: deploy` to the job. A push that changed no video's code records nothing and costs nothing. On a branch's first push GitHub has no commit before it; use `--changed=HEAD~1` there, or leave `--changed` out to record every published video.
 
