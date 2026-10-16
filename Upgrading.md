@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.17.4**: nothing to run; only the package's own tests changed.
 - **0.17.3**: restart your queue worker. A translation's recording is now a queued job of its own. The studio's `regenerate` and `rerecord` routes are gone; `VideoDemo::rerecord()` stays.
 - **0.17.2**: fixes, nothing to run. Secrets are hidden in everything sent to the AI, and `video-demo:clean` keeps a video's copies, spot pictures and the sample databases in use.
 - **0.17.1**: a video's page folds its sections to a one-line summary each, and **Where to put it** shows the tag once. Nothing to run.
