@@ -34,7 +34,9 @@ With test cards, yes. Stripe Elements and similar fields sit in iframes, which p
 
 ### Does it work with Livewire, Inertia, Vue or React?
 
-Yes. The recorder uses the app in a real browser, so it doesn't matter how pages are built. The AI reads `resources/js` as well as your Blade views.
+Yes. The recorder uses the app in a real browser, so it doesn't matter how pages are built. The AI reads `resources/js` and `resources/ts` as well as your Blade views, and can look at a page when the code doesn't settle a label.
+
+A Vue, React or other frontend in its own repository, on its own address, that uses your Laravel app as its API works too, including with Sanctum tokens, JWTs or SSO. See [Separate Frontend](Separate-Frontend).
 
 ### Does it work with MySQL or Postgres apps?
 

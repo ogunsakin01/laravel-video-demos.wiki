@@ -13,6 +13,7 @@
 - [Command Line](Command-Line)
 - [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date)
 - [Other Languages](Other-Languages)
+- [Separate Frontend](Separate-Frontend)
 
 **Showing videos**
 - [The Library](The-Library)

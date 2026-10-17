@@ -69,6 +69,19 @@ VideoDemo::pages(as: 'manager');                  // pages that user type can op
 VideoDemo::checkPages(['/time-off', '/reports'], as: 'manager');  // broken pages, at no AI cost
 ```
 
+## A separate frontend's sign-in
+
+For a [separate frontend](Separate-Frontend) with `VIDEO_DEMO_SIGN_IN=custom`, register how the recorder signs in, in a service provider:
+
+```php
+use Ogunsakin01\VideoDemo\Recording\SignIn;
+
+// Each recording signs in again, so give tokens a short life (see Separate Frontend, Tokens).
+VideoDemo::signInUsing(fn ($user) => SignIn::header('Authorization', 'Bearer '.$user->createToken('video-demo')->accessToken)
+    ->withCookie('team', (string) $user->team_id)
+    ->withLocalStorage('tenant', 'acme'));
+```
+
 ## The model and the events
 
 `Ogunsakin01\VideoDemo\Models\Video` is an Eloquent model with the status, plan, cost, log and recordings, so you can query it like any other.

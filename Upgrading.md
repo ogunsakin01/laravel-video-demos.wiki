@@ -3,7 +3,7 @@
 1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.13, 0.14…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.13` to 0.14.
 
    ```bash
-   composer require ogunsakin01/laravel-video-demos:^0.17
+   composer require ogunsakin01/laravel-video-demos:^0.18
    ```
 
    Patch releases (0.14.0 to 0.14.1) arrive with a normal `composer update`.
@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.18.0**: run `php artisan video-demo:install`; nothing else changes for apps whose pages are their own. Plans made on sample data are now rehearsed without recording before they are recorded (`VIDEO_DEMO_REHEARSE`), and the AI may look at up to three pages while planning (`VIDEO_DEMO_PAGE_LOOKS`). A frontend on its own address that uses the app as its API can now be recorded: see [Separate Frontend](Separate-Frontend).
 - **0.17.12**: nothing to run. If you use Laravel Boost, run `php artisan boost:install` and tick the package to get its new `laravel-video-demos` skill. The studio asks once for a GitHub star after your first published video.
 - **0.17.11**: run `php artisan video-demo:install`. It brings back into the studio any published video its database no longer has. From now on each published video has its plan saved with it, so it comes back whole. To keep published videos in your codebase rather than on S3, set `VIDEO_DEMO_DISK=video-demo-repo` (see [The Library](The-Library#or-keep-them-in-your-codebase)).
 - **0.17.10**: nothing to run where you make videos. The local voices use the full model now, which sounds more natural; it downloads once (about 330 MB) the first time a video uses one, or when you run `php artisan video-demo:install-voice` again. Lines spoken before are spoken again the next time their video is recorded. If you update videos on deploy, add the voice cache step to your workflow (see [On deploy](Keeping-Videos-Up-To-Date#on-deploy)): `video-demo:refresh` now fails a video whose voice isn't available rather than publishing it silent.

@@ -44,7 +44,7 @@ Haiku charges five times these prices for a request whose prompt (cached tokens 
 - **Add versions, not videos.** Screens share one plan.
 - **Stop** a video the moment it is going wrong.
 
-The package keeps requests cheap already: the conversation is cached, long recordings use the one-hour cache so repairs still hit it, and a failed step sends only the part of the page around it.
+The package keeps requests cheap already: each plan is [rehearsed](The-Studio#the-plan-is-rehearsed-before-it-is-recorded) without recording before it is recorded, at no AI cost, so a broken step is fixed before a recording is wasted; the AI [looks at a page](The-Studio#the-ai-can-look-at-a-page) only when the code doesn't settle a label, about a cent a look, at most three per video; the conversation is cached, long recordings use the one-hour cache so repairs still hit it, and a failed step sends only the part of the page around it.
 
 ## Providers
 

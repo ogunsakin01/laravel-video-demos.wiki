@@ -81,6 +81,14 @@ Before planning, the start page is opened as the chosen user; before recording, 
 - **On sample data**, a page that fails (a 403, a redirect to sign-in, an error) goes back to the AI with the reason, since it usually means data is missing, such as a permission or a profile photo, which it can add.
 - **On your own data**, a failing page stops the video with the problem listed at the top, including Laravel's error message, and a **Try again on sample data** button.
 
+### The plan is rehearsed before it is recorded
+
+Once the pages pass, the plan is played on every screen you chose, as fast as it goes and without recording, on a copy of the sample database (so the recording starts from the same data). A step that doesn't work, such as a field the AI named "Title" when the page says "Job title", goes back to the AI with the page as it was, and the fixed plan is rehearsed again. The progress shows **Rehearsing the plan**. A failed rehearsal counts as one of the video's repairs (`limits.max_repairs`, 2). It costs no AI and takes a few seconds; set `VIDEO_DEMO_REHEARSE=false` to skip it. Videos recorded on your own data aren't rehearsed, as it would make every change twice, and neither are plans recorded again as they were (**Record the same plan again**, `video-demo:refresh`), which no AI can fix.
+
+### The AI can look at a page
+
+While planning, the AI reads your code. When the code doesn't settle what a page shows (a label from a translation key, a component or the database, or a [separate frontend](Separate-Frontend) whose code it can't read), it can open the page as the video's user and see its headings, links, buttons and field labels, with secrets hidden. Each look costs about as much as reading a long file, roughly a cent, so it looks only when needed and at most three times per video (`VIDEO_DEMO_PAGE_LOOKS`, 0 turns it off). The progress shows **Looked at /jobs/create**.
+
 ## Payments and other services
 
 - **Embedded fields**, such as Stripe Elements or PayPal buttons, sit in iframes. Plan steps can reach into them, and when a step fails the AI is shown each iframe and what's inside it.

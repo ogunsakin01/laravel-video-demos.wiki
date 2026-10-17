@@ -87,7 +87,28 @@ Samples are spoken in the web request. If your `VIDEO_DEMO_FFMPEG` is a wrapper 
 
 ## Could not find a visible element
 
-A step's button or field wasn't on the page as the plan expected. The AI gets the page as it was and fixes the plan, up to the repair limit (`limits.max_repairs`). If it keeps failing, make the description more precise or give a start page.
+A step's button or field wasn't on the page as the plan expected. On sample data this is usually found by the rehearsal, before anything is recorded ("Rehearsal: Step 4 failed…"). The AI gets the page as it was and fixes the plan, up to the repair limit (`limits.max_repairs`). If it keeps failing, make the description more precise, give a start page, or name the exact labels in the description.
+
+## The app refused a request
+
+A step failed with "The app refused a request: POST /api/jobs returned HTTP 422: The location field is required." With a [separate frontend](Separate-Frontend), a change a step sends (POST, PUT, PATCH or DELETE) that the app refuses with a 4xx fails that step, with Laravel's message, so a video isn't made showing the error.
+
+- **422:** the plan left a field empty or typed a value the validation rejects. The AI gets the message and fixes the plan.
+- **419 (CSRF token mismatch):** with Sanctum's cookie sign-in, the frontend doesn't send Laravel's CSRF token to the API's address. With axios, set `axios.defaults.withCredentials = true` and `axios.defaults.withXSRFToken = true`.
+- **403:** the video's user may not do it. Record as another type of user.
+
+## Signing the recorder in failed (separate frontend)
+
+The error says why:
+
+- "No JWT package was found": `VIDEO_DEMO_SIGN_IN=jwt` without jwt-auth installed.
+- "The user model has no createToken()": `sanctum-token` without `HasApiTokens` on the user model.
+- "no VideoDemo::signInUsing() callback is registered": `custom` without the callback.
+- "isn't a way to sign in": `VIDEO_DEMO_SIGN_IN` isn't one of `session`, `sanctum-token`, `jwt` or `custom`.
+- "Signing in failed with HTTP 404": the studio isn't enabled where the Laravel app runs, or the user to record as wasn't found.
+- A connection error: the Laravel app isn't running at `VIDEO_DEMO_BASE_URL` (`APP_URL` when that isn't set).
+
+See [Separate Frontend](Separate-Frontend#signing-in).
 
 ## Published videos are missing from the studio
 

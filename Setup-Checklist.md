@@ -24,6 +24,7 @@ APP_URL=https://myapp.test            # the address you open the app at
 - [ ] Your AI key is set. Without one, the studio says so at the top of the New video page.
 - [ ] Optional: `VIDEO_DEMO_NAME="Acme help videos"` for the name on the studio and library.
 - [ ] Optional: `VIDEO_DEMO_MAX_COST=0.50` to change every new video's spending limit ($0.50 unless you set it).
+- [ ] If your pages are a separate frontend (a Vue or React app on its own address), set `VIDEO_DEMO_FRONTEND_URL` and how the recorder signs in. See [Separate Frontend](Separate-Frontend).
 
 After changing `.env`, run `php artisan config:clear` if your app caches its config.
 
@@ -54,7 +55,7 @@ Go to `/video-demo/studio`.
 
 Describe something short, such as "How a member opens their profile", pick 30 seconds and Desktop only, and press **Generate video**.
 
-- [ ] The progress shows **Copying the sample database**, then **The AI is reading the code**. If it says **Building the sample database**, it is a one-off and takes as long as your migrations and seeders.
+- [ ] The progress shows **Copying the sample database**, then **The AI is reading the code**, and later **Rehearsing the plan** before **Recording**. If it says **Building the sample database**, it is a one-off and takes as long as your migrations and seeders.
 - [ ] It ends with **Ready**, and the video plays on the page.
 
 If it fails, the page says why. See [Troubleshooting](Troubleshooting).
@@ -62,12 +63,12 @@ If it fails, the page says why. See [Troubleshooting](Troubleshooting).
 ## 7. Show it to your users
 
 - [ ] **Publish** the video, then open the library at `/help/videos`.
-- [ ] For production, set `VIDEO_DEMO_DISK` to a disk both machines reach, such as S3 or R2. See [The Library](The-Library#publishing-to-production).
+- [ ] For production, set `VIDEO_DEMO_DISK` to a disk both machines reach, such as S3 or R2, or to `video-demo-repo` to commit published videos with your code. See [The Library](The-Library#publishing-to-production).
 
 ## After each update
 
 ```bash
-composer require ogunsakin01/laravel-video-demos:^0.17     # the version you want
+composer require ogunsakin01/laravel-video-demos:^0.18     # the version you want
 php artisan video-demo:install
 ```
 

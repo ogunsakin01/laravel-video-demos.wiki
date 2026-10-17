@@ -147,7 +147,7 @@ What the job needs:
 - **The studio's database**, shared with where you make videos, such as a small hosted MySQL or Postgres database. A SQLite file committed to the repository works for checks, but the job's new versions would be lost when it ends.
 - **The disk production reads**, such as S3 or R2 (see [The Library](The-Library#publishing-to-production)), so republished videos reach your users.
 - **An AI key**, only for `--fix` and `suggest`. Without one, leave out `--fix`: broken videos then fail the job instead of being planned again.
-- **The app running**, on [sample data](Sample-Data) or the job's own database, as when you make videos locally.
+- **The app running**, on [sample data](Sample-Data) or the job's own database, as when you make videos locally. With a [separate frontend](Separate-Frontend), the frontend running too, at `VIDEO_DEMO_FRONTEND_URL`, built from its own repository.
 - **The voices your videos use.** `video-demo:install` adds the free local voice when a video or style uses it, and the cache step keeps its model between runs. For OpenAI, Gemini or ElevenLabs voices, add that key. A video whose voice isn't available fails the job, saying how to get it, rather than being published without its voice. A computer's own voice, such as macOS "Samantha", isn't on the runner: choose a local or cloud voice for those videos.
 
 To record after your deploy job instead, add `needs: deploy` to the job. A push that changed no video's code records nothing and costs nothing. On a branch's first push GitHub has no commit before it; use `--changed=HEAD~1` there, or leave `--changed` out to record every published video.
