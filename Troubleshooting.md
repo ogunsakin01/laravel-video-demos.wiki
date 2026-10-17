@@ -88,3 +88,9 @@ Samples are spoken in the web request. If your `VIDEO_DEMO_FFMPEG` is a wrapper 
 ## Could not find a visible element
 
 A step's button or field wasn't on the page as the plan expected. The AI gets the page as it was and fixes the plan, up to the repair limit (`limits.max_repairs`). If it keeps failing, make the description more precise or give a start page.
+
+## Published videos are missing from the studio
+
+The studio keeps its videos in your app's database, and the library keeps published ones on the storage disk. If the database is reset (`migrate:fresh`, a new machine, a restored backup), published videos keep playing but the studio no longer lists them.
+
+Run `php artisan video-demo:install`, or press **Bring them back** on the studio's videos page. Each published video comes back with its plan, style, voice and recordings, saved next to its files when it was published. Videos published before v0.17.11 come back from what the library lists, without their plan: ask for a new plan to record them again.

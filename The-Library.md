@@ -101,7 +101,7 @@ There is no separate step to send a video to production. **Publish** in the stud
    AWS_ENDPOINT=...                     # for R2 and other S3-compatible storage
    ```
 
-   The default disk, `public`, is a folder on whichever machine published the video. With it, videos you publish on your laptop stay on your laptop and the production library stays empty.
+   The default disk, `public`, is a folder on whichever machine published the video. With it, videos you publish on your laptop stay on your laptop and the production library stays empty. To skip shared storage, [keep them in your codebase](#or-keep-them-in-your-codebase) instead.
 3. **Let viewers' browsers read public videos.** Public videos are linked by the disk's address (`AWS_URL`), so the bucket must serve them: a public bucket, R2's public domain, or a CDN in front. Private videos get links that last two hours on disks that support them, such as S3 and R2, so a private bucket works for them. On a disk without such links, anyone with a private video's address can open it.
 4. If production caches its config, run `php artisan config:clear` (or `config:cache` again) after changing `.env`.
 
@@ -111,9 +111,29 @@ There is no separate step to send a video to production. **Publish** in the stud
 2. Production shows it within 5 minutes, how long it caches the manifest (`library.cache_seconds`).
 3. Its addresses: `https://your-app.com/help/videos/{slug}` for a public video, `/admin/videos/{slug}` for a private one, and the lists at `/help/videos` and `/admin/videos`.
 
-Each version is published under a new file name, so viewers and CDNs never get an old cut. **Unpublish** takes the video out of the manifest.
+Each version is published under a new file name, so viewers and CDNs never get an old cut. **Unpublish** takes the video out of the manifest. Next to its files is the video's studio record (`{slug}-v{version}.json`: its prompt, plan, style and voice), so the studio can [bring it back](Troubleshooting#published-videos-are-missing-from-the-studio) if its database loses it. The record sits on the same disk with the same reach as the video, so on a public disk it can be read by anyone who has its address.
 
 `<x-video-demo::player slug="…" />` and `<x-video-demo::help />` in your pages are code, so they reach production with your next deploy. After that, publishing a new version updates what they play without one.
+
+### Or keep them in your codebase
+
+Without shared storage, keep published videos in the app's public folder and deploy them with your code. In the `.env` where you make videos, and in production:
+
+```dotenv
+VIDEO_DEMO_DISK=video-demo-repo
+```
+
+1. **Publish** in the studio. The videos, posters and `manifest.json` are written to `public/video-demo`.
+2. Commit that folder and deploy. The studio reminds you after each publish.
+3. Production shows the change as soon as the deploy is done.
+
+Republishing replaces a video's old files and **Unpublish** removes them, so the folder holds only what is live. Commit the removals too.
+
+Things to weigh:
+
+- **Repository size.** Each published video adds a few MB per screen size, and every version stays in git history. For more than a few dozen videos, a shared disk such as S3 or R2 is lighter, or track `public/video-demo/*.mp4` with Git LFS.
+- **Private videos** are plain files in a public folder: anyone with a video's address can open it, and anyone who can read the repository can see them. Use a shared disk with temporary links for videos that must stay private.
+- **Several servers** each get the folder with the deploy, so it works behind a load balancer too.
 
 ### Where files are linked from
 
