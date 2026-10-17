@@ -65,5 +65,5 @@ With `--json`, the result has the video's `id`, `slug`, `status`, `error`, `cost
 
 ## For AI agents
 
-- The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines: run `php artisan boost:install` and choose it.
+- The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines and a `laravel-video-demos` agent skill: run `php artisan boost:install` and tick the package. The skill is loaded only when the agent works on videos.
 - [llms.txt](https://github.com/ogunsakin01/laravel-video-demos/blob/main/llms.txt) is a short summary of the package for AI models.
