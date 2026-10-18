@@ -85,7 +85,9 @@ Before planning, the start page is opened as the chosen user; before recording, 
 
 ### The plan is rehearsed before it is recorded
 
-Once the pages pass, the plan is played on every screen you chose, as fast as it goes and without recording, on a copy of the sample database (so the recording starts from the same data). A step that doesn't work, such as a field the AI named "Title" when the page says "Job title", goes back to the AI with the page as it was, and the fixed plan is rehearsed again. The progress shows **Rehearsing the plan**. A failed rehearsal counts as one of the video's repairs (`limits.max_repairs`, 2). It costs no AI and takes a few seconds; set `VIDEO_DEMO_REHEARSE=false` to skip it. Videos recorded on your own data aren't rehearsed, as it would make every change twice, and neither are plans recorded again as they were (**Record the same plan again**, `video-demo:refresh`), which no AI can fix.
+Once the pages pass, the plan is played on every screen you chose, as fast as it goes and without recording, on a copy of the sample database (so the recording starts from the same data). A step that doesn't work, such as a field the AI named "Title" when the page says "Job title", goes back to the AI with the page as it was, and the fixed plan is rehearsed again. The progress shows **Rehearsing the plan**. A failed rehearsal counts as one of the video's repairs (`limits.max_repairs`, 2). It costs no AI and takes a few seconds; set `VIDEO_DEMO_REHEARSE=false` to skip it. Videos recorded on your own data aren't rehearsed, as it would make every change twice. A plan recorded again as it was (**Record the same plan again**, `video-demo:refresh`) is rehearsed too: no AI fixes it then, but a step that no longer works stops the video in seconds, before the voice-over or any recording, and **Try again with a new plan** lets the AI fix it.
+
+Each version (desktop, mobile…) is recorded on its own fresh copy of the sample database, as it was rehearsed, so what one version saves, such as a goal set or a job posted, doesn't change what the next one shows.
 
 ### Signing in partway through
 
