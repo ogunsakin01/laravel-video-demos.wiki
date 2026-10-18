@@ -87,6 +87,16 @@ Before planning, the start page is opened as the chosen user; before recording, 
 
 Once the pages pass, the plan is played on every screen you chose, as fast as it goes and without recording, on a copy of the sample database (so the recording starts from the same data). A step that doesn't work, such as a field the AI named "Title" when the page says "Job title", goes back to the AI with the page as it was, and the fixed plan is rehearsed again. The progress shows **Rehearsing the plan**. A failed rehearsal counts as one of the video's repairs (`limits.max_repairs`, 2). It costs no AI and takes a few seconds; set `VIDEO_DEMO_REHEARSE=false` to skip it. Videos recorded on your own data aren't rehearsed, as it would make every change twice, and neither are plans recorded again as they were (**Record the same plan again**, `video-demo:refresh`), which no AI can fix.
 
+### Signing in partway through
+
+A video can start signed out and sign in where its flow needs an account: "a visitor browses the jobs, joins, and looks around the member area". Record it as a guest; the AI adds a **sign in** step where the member pages start, which signs in out of view as a ready-made user of a type (or the default user, `VIDEO_DEMO_LOGIN_AS`) and opens the next page as them. A video recorded as one type can switch to another the same way. On sample data the user is the one made for that type.
+
+An account made during the video, by filling in the sign-up form, usually can't go further: email verification needs an inbox, and a CAPTCHA can't be solved. So a video about joining shows the sign-up form, then signs in as a member to show what members get. A page that sends the video to sign in or to verify an email fails its step and goes back to the AI, rather than the video carrying on over the wrong page. In the plan editor, the step has the page to open and the type of user.
+
+### Cookie banners
+
+The recorder accepts your app's cookie or consent banner before recording starts, out of view, by clicking its accept button ("Accept all", "Accept", "Allow all", "I agree"…, only inside something about cookies), so it shows on no page of the video. Set `VIDEO_DEMO_COOKIE_BANNER=leave` to show it, or to the button's CSS selector (such as `#cookie-accept`) when it isn't found.
+
 ### The AI can look at a page
 
 While planning, the AI reads your code. When the code doesn't settle what a page shows (a label from a translation key, a component or the database, or a [separate frontend](Separate-Frontend) whose code it can't read), it can open the page as the video's user and see its headings, links, buttons and field labels, with secrets hidden. Each look costs about as much as reading a long file, roughly a cent, so it looks only when needed and at most three times per video (`VIDEO_DEMO_PAGE_LOOKS`, 0 turns it off). The progress shows **Looked at /jobs/create**.

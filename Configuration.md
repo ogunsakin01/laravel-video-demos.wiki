@@ -24,6 +24,7 @@ Older versions of `video-demo:install` made a copy in every app. Install now rem
 | `ai.notes` | | Anything the AI should know that the code doesn't say, such as test card numbers |
 | `recorder.base_url` | `VIDEO_DEMO_BASE_URL` | Where your local app is served, if not `APP_URL` |
 | `recorder.login_as` | `VIDEO_DEMO_LOGIN_AS` | The user to record as by default, on your own data |
+| `recorder.cookie_banner` | `VIDEO_DEMO_COOKIE_BANNER` | A cookie banner: `accept` it before recording so no page shows it (the default), `leave` it, or the CSS selector of its accept button |
 | `recorder.user_types` | | The types of user to record as, when they can't be found from your roles |
 | `recorder.check_pages` | | Check pages before planning and recording (on by default) |
 | `recorder.rehearse` | `VIDEO_DEMO_REHEARSE` | [Rehearse each plan](The-Studio#the-plan-is-rehearsed-before-it-is-recorded) without recording before recording it, on sample data (on) |
