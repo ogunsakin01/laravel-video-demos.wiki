@@ -34,7 +34,7 @@ Haiku charges five times these prices for a request whose prompt (cached tokens 
 
 ## Keeping costs down
 
-- **Set a spending limit** on each video. Every video starts at $0.50; change that with `VIDEO_DEMO_MAX_COST`. The AI plans within it and stops before going over.
+- **Set a spending limit** on each video. Every video starts at $0.50; change that with `VIDEO_DEMO_MAX_COST`. The AI plans within it and stops before going over. The limit is for each attempt: **Try again** gets the same budget again, and the video's cost adds every attempt up.
 - **Use Sonnet, or medium effort.** Try Haiku for short, simple videos.
 - **Keep videos short** and **cap the steps**.
 - **Give a start page** and a precise description, so the AI reads less code.

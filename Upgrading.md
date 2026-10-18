@@ -30,6 +30,7 @@
 
 ## Notes for particular versions
 
+- **0.18.6**: nothing to run. A video's spending limit is now for each attempt, so **Try again** gets the whole limit; the video's cost still adds the attempts up. A new plan that stops early no longer takes the old plan's sample data with it.
 - **0.18.5**: nothing to run. Each version is recorded on its own fresh copy of the sample data, and **Record the same plan again** is rehearsed first. A plan the AI changed to fit what an earlier version left behind (a "Change goal" button, say) needs **Try again with a new plan**.
 - **0.18.4**: nothing to run. On SQLite, a video's progress no longer fails with "database is locked"; `video-demo:doctor` suggests `'journal_mode' => 'wal'` and `'busy_timeout' => 5000` for the app's own writes. A video that failed this way: **Record the same plan again**, at no AI cost.
 - **0.18.3**: nothing to run. A page that answers 403 or another 4xx, such as a "complete your profile" gate, fails its step instead of being shown, and on sample data the AI readies a sign-in step's user for it. Use **Try again** on a video that showed a gate.
