@@ -34,6 +34,8 @@ The estimated cost updates as you change things, and stays in view as you scroll
 
 ## The videos page
 
+When something the [doctor](Command-Line) checks fails, such as the AI key, Node, Playwright or ffmpeg, the videos page and the New video page say what to fix, each with how, and **Check again** checks now. The checks are kept for ten minutes.
+
 Lists every video with its status, length and cost, and the total spent on AI. The total counts every AI request as it happens, including Complete with AI, Improve with AI and ideas, and stays the same when a video is deleted. While a video is being made, the page keeps the total and each row up to date without reloading.
 
 ## The video page
@@ -88,6 +90,29 @@ Once the pages pass, the plan is played on every screen you chose, as fast as it
 ### The AI can look at a page
 
 While planning, the AI reads your code. When the code doesn't settle what a page shows (a label from a translation key, a component or the database, or a [separate frontend](Separate-Frontend) whose code it can't read), it can open the page as the video's user and see its headings, links, buttons and field labels, with secrets hidden. Each look costs about as much as reading a long file, roughly a cent, so it looks only when needed and at most three times per video (`VIDEO_DEMO_PAGE_LOOKS`, 0 turns it off). The progress shows **Looked at /jobs/create**.
+
+### A Pest test from each video
+
+**Downloads** on a video's page has **Pest browser test**: the video's plan as a test for [Pest's browser plugin](https://pestphp.com/docs/browser-testing), made at no AI cost. Every help video is then also a test that the flow still works.
+
+```php
+test('Post a job', function () {
+    $page = visit('/jobs');
+
+    $page
+        ->click('Post a job')
+        ->type('Job title', 'Head of Support')
+        ->select('Contract', 'Full time')
+        ->check('Remote friendly')
+        ->click('Publish job')
+        ->assertSee('Head of Support')
+        ->assertNoJavaScriptErrors();
+});
+```
+
+Elements are found the way Pest finds them: by label, name or exact text, which is what the plan uses; by placeholder or CSS where that is all it has. Captions, cards and pauses are left out. A step Pest can't be pointed at the same way, such as a button with only an icon, gets a comment saying so. From the command line: `php artisan video-demo:export post-a-job --format=pest --out=tests/Browser/PostAJobTest.php`.
+
+To run it, install the plugin (`composer require pestphp/pest-plugin-browser --dev`, then `npm install playwright` and `npx playwright install`), and let `tests/Pest.php` give the Browser folder your app's test case: `->in('Feature', 'Browser')`. The video ran on sample data, so give the test the records its pages need, with factories or seeders, The test signs in as the kind of user the video was recorded as: a factory user given the role from spatie/laravel-permission, a role column or an admin flag, or, for types set up another way, a factory user with a comment saying which type to make.
 
 ## Payments and other services
 

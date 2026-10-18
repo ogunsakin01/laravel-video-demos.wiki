@@ -10,6 +10,7 @@ php artisan video-demo:install
 ```
 
 - [ ] The install ends with **Next: …** and no red errors.
+- [ ] `php artisan video-demo:doctor` shows no ✗. Each ✗ comes with how to fix it; run it again after each fix.
 - [ ] It listed a **Sample … user** for each type of user in your app, such as Admin and Member. If it warned that the sample database couldn't be built instead, see [Troubleshooting](Troubleshooting#your-migrations-could-not-run-on-sqlite).
 - [ ] No warning that **ffmpeg could not be run**. If there is one, see [Installation](Installation#ffmpeg-that-isnt-on-your-path).
 

@@ -38,6 +38,7 @@ VideoDemo::updatePlan($video, ['steps' => $steps]); // a plan edited by hand; th
 VideoDemo::verify($video);                        // does it still work? ['ok' => false, 'step' => 3, 'device' => 'mobile', 'error' => …]
 VideoDemo::translate($video, 'fr');               // the same video in French, made from its plan (queued)
 VideoDemo::export($video, 'gif');                 // the path of a GIF, 'square' or 'vertical' copy
+VideoDemo::pestTest($video);                      // the plan as a Pest browser test: a PHP file's contents
 VideoDemo::publish($video);                       // or unpublish()
 VideoDemo::embeds($video);                        // where your code shows it: [['file' => …, 'line' => …, 'text' => …]]
 VideoDemo::delete($video);                        // its recordings, and its library files if published

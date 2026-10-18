@@ -67,6 +67,76 @@ jobs:
 
 The studio's database (the `video_demo_videos` table) must hold the videos, so CI needs a copy of it: commit a SQLite database for the studio, or point CI at a shared one. Without it there is nothing to check.
 
+## On pull requests
+
+Let reviewers see how each how-to video looks with a change, and which no longer works, before it is merged:
+
+```bash
+php artisan video-demo:preview --changed=<the pull request's base> --out=video-demo-previews
+```
+
+It records the published videos made from code the change touched, from their saved plans, into the folder: an MP4, a poster and a GIF for each, and `summary.md`, a table to post on the pull request saying which still work and where any broke. Nothing is published, no video is changed, and no AI is used. Previews are silent. It exits non-zero when a video no longer works. With a [separate frontend](Separate-Frontend), add `--frontend-changed=<ref>` for changes in its repository.
+
+A GitHub Actions workflow that runs on each pull request, uploads the previews, and posts the summary (it needs the same database, app and settings as the [deploy workflow](#on-deploy) below, but no AI key and no storage disk):
+
+```yaml
+name: Video previews
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:8000
+      VIDEO_DEMO_STUDIO: true
+      # The studio's database, to read the videos and their plans.
+      DB_CONNECTION: mysql
+      DB_HOST: ${{ secrets.STUDIO_DB_HOST }}
+      DB_DATABASE: ${{ secrets.STUDIO_DB_DATABASE }}
+      DB_USERNAME: ${{ secrets.STUDIO_DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.STUDIO_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # so git can compare with the base
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan video-demo:install
+      - run: php artisan serve --port=8000 &
+      - name: Record the videos this change touches
+        run: php artisan video-demo:preview --changed=${{ github.event.pull_request.base.sha }} --out=video-demo-previews
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-demo-previews
+          path: video-demo-previews
+      - name: Post the summary
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "" >> video-demo-previews/summary.md
+          echo "Watch them: [previews for this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts)" >> video-demo-previews/summary.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file video-demo-previews/summary.md --edit-last || gh pr comment ${{ github.event.pull_request.number }} --body-file video-demo-previews/summary.md
+```
+
+GitHub doesn't show files from a run inside a comment, so the comment links to the run's previews. Pull requests from forks don't get your repository's secrets, so the job can't run for them.
+
 ## On deploy
 
 Keep the library in step with the app by recording again the videos a change touched, each time you deploy:

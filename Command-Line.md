@@ -5,6 +5,7 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | Command | What it does |
 | --- | --- |
 | `video-demo:install` | Set up or upgrade: config, migrations, the recorder's browser, the sample database. See [Installation](Installation). |
+| `video-demo:doctor` | Check everything making videos needs (the studio, the AI key, the app's address, a separate frontend and its sign-in, Node, Playwright, ffmpeg, the queue and a worker, the user to record as, sample data, the storage disk, the voice) and say how to fix what isn't right. `--json`; exits non-zero when something must be fixed. |
 | `video-demo:generate "<description>"` | Make a video. Waits for it, printing an estimated cost first; exits non-zero if it fails. |
 | `video-demo:suggest` | Ideas for the videos worth making first (`--replace` starts over) |
 | `video-demo:work` | Make several videos at once: runs that many workers for the package's queue (`--workers=N`, 2 by default; `--stop-when-empty`) |
@@ -13,7 +14,8 @@ Everything the studio does is also a command, so scripts, CI and AI agents can m
 | `video-demo:refresh` | Record published videos again from their plans, at no AI cost (`--changed=<ref>` only those made from changed code, `--fix` a new plan when one no longer works, `--json`). See [On deploy](Keeping-Videos-Up-To-Date#on-deploy) |
 | `video-demo:verify` | Check that videos still work after a change, without recording them or using AI (`--changed=origin/main`, `--fix`). See [Keeping Videos Up To Date](Keeping-Videos-Up-To-Date). |
 | `video-demo:translate <slug> <languages…>` | Make a video in other languages from its plan (`--voice=`, `--publish`, `--queue`). See [Other Languages](Other-Languages). |
-| `video-demo:export <slug>` | A GIF, square or vertical copy (`--format=gif\|square\|vertical`, `--device=`, `--out=`). See [Styles and Screens](Styles-and-Screens#gif-square-and-vertical-copies). |
+| `video-demo:export <slug>` | A GIF, square or vertical copy (`--format=gif\|square\|vertical`, `--device=`, `--out=`), or with `--format=pest` the video's steps as a Pest browser test. See [Styles and Screens](Styles-and-Screens#gif-square-and-vertical-copies) and [The Studio](The-Studio#a-pest-test-from-each-video). |
+| `video-demo:preview` | Record the published videos a change touches into a folder, from their plans, as MP4s and GIFs with a `summary.md` for a pull request, without publishing anything (`--changed=<ref>`, `--frontend-changed=<ref>`, `--out=`, `--no-gif`, `--json`). See [On pull requests](Keeping-Videos-Up-To-Date#on-pull-requests). |
 | `video-demo:sample-database` | Build the [sample database](Sample-Data) now (`--fresh` to rebuild) |
 | `video-demo:install-voice` | Install the free local voice for [voice-overs](Voice-Over-and-Music) |
 | `video-demo:clean` | Free disk space (`--dry-run` to see what would go, `--browser` to remove Playwright too) |
@@ -64,6 +66,26 @@ php artisan video-demo:generate "Show off posting a job" --style=ad --publish
 With `--json`, the result has the video's `id`, `slug`, `status`, `error`, `cost`, length and links, and any broken pages found before recording under `issues`. An agent can read it, fix what failed and run the command again.
 
 ## For AI agents
+
+### The MCP server
+
+With [Laravel MCP](https://laravel.com/docs/mcp) installed (`composer require laravel/mcp`) and the studio enabled, coding agents such as Claude Code and Cursor get the package's MCP server, `video-demos`. Add it to your agent:
+
+```bash
+claude mcp add -s local -t stdio video-demos php artisan mcp:start video-demos
+```
+
+or, for other agents, a server whose command is `php` with the arguments `artisan mcp:start video-demos`.
+
+| Tool | What it does |
+| --- | --- |
+| `check-setup` | The `video-demo:doctor` checks, with how to fix what fails |
+| `list-videos` | Every video: slug, title, status, whether published, length and cost |
+| `get-video` | One video: status, why it failed, its latest progress, cost, studio and library links |
+| `make-video` | Queue a video from a description (with length, style, screens, user type, start page, spending limit). It spends AI credit within the video's limit, so the agent is told to say what it may cost and only make one when asked |
+| `verify-videos` | Which published videos a change broke, at which step, with no AI or recording (`changed` for a git ref) |
+| `publish-video` | Publish a ready video, or take it out of the library |
+| `pest-test` | A video's plan as a Pest browser test, with a suggested path |
 
 - The package ships [Laravel Boost](https://laravel.com/docs/boost) guidelines and a `laravel-video-demos` agent skill: run `php artisan boost:install` and tick the package. The skill is loaded only when the agent works on videos.
 - [llms.txt](https://github.com/ogunsakin01/laravel-video-demos/blob/main/llms.txt) is a short summary of the package for AI models.

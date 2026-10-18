@@ -18,6 +18,38 @@ Both prefixes, their middleware and their domains are in the config (`library.pu
 
 The library reads the published manifest, so production needs only the storage disk, not the studio or its database.
 
+## Each video's page
+
+Under the video is a written **Step by step** guide, made from its plan at no AI cost: the chapters as headings, the steps as instructions ("Click **Post a job**", "Fill in **Job title** and **Location**"), and the captions as notes. It's for people who would rather read, for screen readers, and for search engines, which index text and not video. What was typed into fields isn't shown, as it is sample data. Videos published since v0.17.11 have one without being published again.
+
+The words around the labels follow the video's language: English, French, Spanish, German, Portuguese and Italian come with the package (a region, such as `pt-BR`, uses its language's), and other languages fall back to English. To add a language or reword one, publish them and edit `lang/vendor/video-demo/{locale}/guide.php`:
+
+```bash
+php artisan vendor:publish --tag=video-demo-lang
+```
+
+Public video pages also have what search engines and link previews read: a description, a canonical address, preview tags with the video's poster and file (so a link shared in Slack or WhatsApp shows them), and `VideoObject` structured data. `/help/videos/sitemap.xml` lists every public video with its poster, file and length: add it to your `robots.txt` (`Sitemap: https://your-app.com/help/videos/sitemap.xml`) or Google Search Console. Private library pages ask search engines not to index them.
+
+## In any frontend (Vue, React…)
+
+For a frontend that isn't Blade, such as a [separate frontend](Separate-Frontend), load the library's web component and use it like any element:
+
+```html
+<script src="https://your-app.com/help/videos/embed.js" defer></script>
+
+<video-demo-player slug="post-a-job"></video-demo-player>
+<video-demo-player slug="post-a-job" device="mobile"></video-demo-player>
+<video-demo-player slug="post-a-job" language="fr"></video-demo-player>
+```
+
+`<video-demo-help></video-demo-help>` lists the public videos that show the page it is on (`path="/jobs/new"` for another page), behind a "Videos for this page" button, and plays the one chosen. It follows a single-page app's navigation, and renders nothing on a page no video shows.
+
+`<video-demo-player>` plays a public video in the version for the screen it is on, in the page's language (`<html lang>`) when there is a version in it, with subtitles when it has a voice-over, and renders nothing for a video that isn't published. In Vue, tell the compiler it's a custom element (`compilerOptions.isCustomElement: tag => tag.startsWith('video-demo-')`). It fires `video-demo:ready` with the video's details.
+
+Plays and how far viewers get count towards the library's [watch counts](#how-videos-are-watched) when they are on.
+
+To build your own player instead, `GET /help/videos/{slug}.json` (`?lang=fr` for another language) gives the title, chapters and each version's video, poster and subtitles, with full addresses. Both can be fetched from any address. Private videos aren't available this way. Subtitles from another address need your storage to allow it (CORS).
+
 ## In your own pages
 
 ```blade

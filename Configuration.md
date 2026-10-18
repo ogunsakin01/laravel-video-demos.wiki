@@ -36,6 +36,7 @@ Older versions of `video-demo:install` made a copy in every app. Install now rem
 | `queue.connection`, `queue.retry_after` | `VIDEO_DEMO_QUEUE_CONNECTION` | The queue videos run on; empty uses the package's own |
 | `storage.disk` | `VIDEO_DEMO_DISK` | Where published videos go: a disk production also reads, such as S3, or `video-demo-repo` to [keep them in your codebase](The-Library#or-keep-them-in-your-codebase) |
 | `frontend.url`, `frontend.sign_in`, `frontend.token_key` | `VIDEO_DEMO_FRONTEND_URL`, `VIDEO_DEMO_SIGN_IN`, `VIDEO_DEMO_TOKEN_KEY` | A [separate frontend](Separate-Frontend) to record, and how the recorder signs in to it |
+| `frontend.path`, `frontend.code` | `VIDEO_DEMO_FRONTEND_PATH` | The frontend's repository, and the folders of it the AI may read (`src`) |
 | `studio.enabled` | `VIDEO_DEMO_STUDIO` | Turn the studio on outside `local` |
 | `studio.gate` | | Who may use the studio outside local |
 | `library.public`, `library.private` | | The library's prefixes, middleware and domains |

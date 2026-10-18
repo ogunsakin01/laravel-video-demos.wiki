@@ -64,6 +64,8 @@ php artisan video-demo:export post-a-job --format=gif --out=docs/post-a-job.gif
 php artisan video-demo:export post-a-job --format=vertical --device=mobile
 ```
 
+Downloads also has the video's steps as a [Pest browser test](The-Studio#a-pest-test-from-each-video).
+
 Videos recorded before v0.17.0 don't know where each step happened, so their square and vertical copies stay centred; recording them again fixes that.
 
 ## Speed

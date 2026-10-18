@@ -59,9 +59,35 @@ With Sanctum's cookie sign-in, Laravel refuses changes without its CSRF token (4
 
 Each recording, rehearsal, page check and look signs in again. With `sanctum-token`, tokens last an hour and the recorder's expired ones are removed when it signs in. On sample data they go with the video's database. For your own tokens in `custom`, give them a short life too, or run `php artisan sanctum:prune-expired`.
 
-## Not yet
+## The frontend's code
 
-- The AI reads the Laravel code, not the frontend's. It [looks at the frontend's pages](The-Studio#the-ai-can-look-at-a-page) for their labels, and the [rehearsal](The-Studio#the-plan-is-rehearsed-before-it-is-recorded) catches the rest before recording. Describe flows with the frontend's page paths.
-- `verify --changed` and `refresh --changed` look at changes in the Laravel repository only.
+Set the frontend's repository, and the AI reads its router and components as it reads the Laravel code:
+
+```dotenv
+VIDEO_DEMO_FRONTEND_PATH=../web   # from the Laravel app's root, or a full path
+```
+
+Its files are read under `frontend/`, from the folders in `frontend.code` (`src` by default) only, never files matching `ai.code.deny` (such as `.env`), and with secrets hidden as in code. Without it, the AI [looks at the frontend's pages](The-Studio#the-ai-can-look-at-a-page) for their labels instead, and the [rehearsal](The-Studio#the-plan-is-rehearsed-before-it-is-recorded) catches the rest.
+
+The files it read are noted on the video, so a change in the frontend's repository flags it too:
+
+```bash
+php artisan video-demo:verify --changed=origin/main --frontend-changed=origin/main
+php artisan video-demo:refresh --changed=<before> --frontend-changed=<frontend before> --fix
+php artisan video-demo:preview --frontend-changed=<base>
+```
+
+## Videos inside the frontend
+
+```html
+<script src="https://your-app.com/help/videos/embed.js" defer></script>
+
+<video-demo-player slug="post-a-job"></video-demo-player>   <!-- one video -->
+<video-demo-help></video-demo-help>                          <!-- the videos for this page -->
+```
+
+See [The Library](The-Library#in-any-frontend-vue-react). A separate frontend's videos are matched to its pages by their paths, so publish them (again) after setting `VIDEO_DEMO_FRONTEND_URL`.
+
+## Not yet
 - The studio's start-page list (`VideoDemo::pages()` too) is empty, as Laravel's routes are the API here: type the start path. Video ideas are still made from those routes, so an idea may name an API path as its start page; change it to the frontend's.
-- The Blade components (`<x-video-demo::player>`) don't work inside the frontend. The library pages (`/help/videos`) still do.
+- A page with an id in its path (`/jobs/42`) is matched by that exact path, not as a pattern.

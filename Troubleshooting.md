@@ -1,5 +1,7 @@
 # Troubleshooting
 
+Run `php artisan video-demo:doctor` first. It checks everything making videos needs (the AI key, the app's address, Node, Playwright, ffmpeg, the queue and a worker, the user to record as…) and says how to fix what isn't right.
+
 Each video's page shows its progress log and, when something fails, what went wrong. Start there.
 
 **View full error** under "What went wrong" opens everything behind it, laid out like Laravel's error page:
