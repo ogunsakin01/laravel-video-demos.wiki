@@ -51,6 +51,17 @@ Or record on your own data: untick **Record on sample data**, or set `VIDEO_DEMO
 
 Fixed in 0.7.1. It happened in apps whose controllers add middleware with `$this->middleware(function ...)`. Update the package.
 
+## database is locked
+
+Your app keeps its data in SQLite, and the video's progress, the queue, sessions and cache all write to that one file. Since v0.18.4 a video's save that finds the file locked tries again, but the app's own writes can still fail. Let SQLite take turns: in `config/database.php`, give the `sqlite` connection
+
+```php
+'busy_timeout' => 5000,
+'journal_mode' => 'wal',
+```
+
+`php artisan video-demo:doctor` checks this. A video that failed this way has its plan kept: **Record the same plan again** records it at no AI cost.
+
 ## The video was made by the old version after I updated
 
 A running queue worker keeps the code it started with. Run `php artisan video-demo:install` (it restarts workers), then make sure `php artisan queue:work video-demo` is running.
