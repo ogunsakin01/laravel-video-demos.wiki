@@ -34,6 +34,7 @@
 
 ## Notes for particular versions
 
+- **1.1.1**: nothing to run. Recording the same plan again no longer makes the video longer each time. A plan recorded before keeps the lengths it has now; ask for a new plan for a fresh start.
 - **1.1.0**: restart your queue worker. A video's screens are now rehearsed and recorded at the same time (up to 4) by default; set `VIDEO_DEMO_PARALLEL_VERSIONS=1` to keep them one after another. With `php artisan serve`, raise `PHP_CLI_SERVER_WORKERS` to 8 or more, as each screen is its own browser. The voice-over is spoken during the rehearsal when the voice is free, and each video's log ends with how long each stage took.
 - **1.0.2**: nothing to run. A request that describes the app as it used to be (a step-by-step wizard that is now one page, say) is recorded as the app does it now, instead of failing with "The AI couldn't find this in the app". Use **Try again** on a video that failed that way.
 - **1.0.1**: nothing to run. The package needs `anthropic-ai/sdk` 0.59 (was 0.57). If your app requires the SDK itself, raise it to `^0.59`.
