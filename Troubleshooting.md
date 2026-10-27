@@ -102,6 +102,26 @@ Samples are spoken in the web request. If your `VIDEO_DEMO_FFMPEG` is a wrapper 
 
 A step's button or field wasn't on the page as the plan expected. On sample data this is usually found by the rehearsal, before anything is recorded ("Rehearsal: Step 4 failed…"). The AI gets the page as it was and fixes the plan, up to the repair limit (`limits.max_repairs`). If it keeps failing, make the description more precise, give a start page, or name the exact labels in the description.
 
+## The AI couldn't find this in the app
+
+"The AI couldn't find this in the app, so nothing was recorded: …" means the video asked for a flow the app doesn't have. The AI says what it looked for and what the app has that is closest. Nothing is recorded, rather than a video of title cards describing a feature that isn't there. Describe a flow the app has, or give the start page where it is.
+
+A flow the app has in another form, such as a step-by-step wizard that is now one page, is recorded as the app does it now, with the difference in the plan's summary. Before v1.0.2 it was refused this way: update the package and use **Try again**.
+
+Two other messages stop such a video early:
+
+- "The start page /… isn't one of the app's pages": it answers 404 and no route matches it, so no AI was spent. Choose a start page the app has. A page whose route exists but whose record is missing (`/jobs/42`) still goes to the AI, which can add the record on sample data.
+- "The plan has only cards, captions and pauses": a plan, from the AI or edited by hand, has to show the app. Add the steps that do.
+
+## The database has no users table
+
+The video records as a type of user, but the app's database has no table for its users, so none can be found or made:
+
+- **On your own data**: "The user [admin@example.com] to record as can't be found: the database has no [users] table." Run the app's migrations, or record the video as a guest.
+- **On sample data**: the sample database "has no [users] table, as the app's migrations don't make one." Add a migration that makes the table, or record the video as a guest.
+
+`php artisan video-demo:doctor` warns about it, and about types of user no user has yet: fine on sample data, where one is made for each video, but needed on your own data.
+
 ## The app refused a request
 
 A step failed with "The app refused a request: POST /api/jobs returned HTTP 422: The location field is required." With a [separate frontend](Separate-Frontend), a change a step sends (POST, PUT, PATCH or DELETE) that the app refuses with a 4xx fails that step, with Laravel's message, so a video isn't made showing the error.

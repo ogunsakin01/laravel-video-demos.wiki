@@ -1,12 +1,16 @@
 # Upgrading
 
-1. **Ask for the new version by name.** While the package is below 1.0, each minor version (0.13, 0.14…) may include breaking changes, so Composer's `^` keeps you on the one you installed: `composer update` won't move `^0.13` to 0.14.
+1. **Update with Composer.** From 1.0, `^1.0` takes every 1.x release, and breaking changes wait for 2.0, so a normal update brings new versions:
 
    ```bash
-   composer require ogunsakin01/laravel-video-demos:^0.18
+   composer update ogunsakin01/laravel-video-demos
    ```
 
-   Patch releases (0.14.0 to 0.14.1) arrive with a normal `composer update`.
+   **Coming from 0.x**, ask for 1.0 by name once. Below 1.0, Composer's `^` kept you on the minor version you installed (`^0.18` never moves to 1.0):
+
+   ```bash
+   composer require ogunsakin01/laravel-video-demos:^1.0
+   ```
 
 2. **Run the install command again.**
 
@@ -30,6 +34,10 @@
 
 ## Notes for particular versions
 
+- **1.1.0**: restart your queue worker. A video's screens are now rehearsed and recorded at the same time (up to 4) by default; set `VIDEO_DEMO_PARALLEL_VERSIONS=1` to keep them one after another. With `php artisan serve`, raise `PHP_CLI_SERVER_WORKERS` to 8 or more, as each screen is its own browser. The voice-over is spoken during the rehearsal when the voice is free, and each video's log ends with how long each stage took.
+- **1.0.2**: nothing to run. A request that describes the app as it used to be (a step-by-step wizard that is now one page, say) is recorded as the app does it now, instead of failing with "The AI couldn't find this in the app". Use **Try again** on a video that failed that way.
+- **1.0.1**: nothing to run. The package needs `anthropic-ai/sdk` 0.59 (was 0.57). If your app requires the SDK itself, raise it to `^0.59`.
+- **1.0.0**: from 0.18, `composer require ogunsakin01/laravel-video-demos:^1.0` (above), then restart your queue worker. Nothing changes until you turn it on: players can [pause while the viewer is away and start where they left off](The-Library#pausing-while-away-and-starting-where-the-viewer-left-off) (`VIDEO_DEMO_PAUSE_WHEN_AWAY`, `VIDEO_DEMO_REMEMBER_POSITION`), and a video's screens can be [recorded side by side](Styles-and-Screens#several-screens-at-once) (`VIDEO_DEMO_PARALLEL_VERSIONS`). If you published the views, compare `components/player.blade.php` and `partials/player-video.blade.php` with the package's, or the Blade player won't get either. Videos of flows the app doesn't have now [fail with the reason](Troubleshooting#the-ai-couldnt-find-this-in-the-app), and a missing users table is [named plainly](Troubleshooting#the-database-has-no-users-table).
 - **0.18.6**: nothing to run. A video's spending limit is now for each attempt, so **Try again** gets the whole limit; the video's cost still adds the attempts up. A new plan that stops early no longer takes the old plan's sample data with it.
 - **0.18.5**: nothing to run. Each version is recorded on its own fresh copy of the sample data, and **Record the same plan again** is rehearsed first. A plan the AI changed to fit what an earlier version left behind (a "Change goal" button, say) needs **Try again with a new plan**.
 - **0.18.4**: nothing to run. On SQLite, a video's progress no longer fails with "database is locked"; `video-demo:doctor` suggests `'journal_mode' => 'wal'` and `'busy_timeout' => 5000` for the app's own writes. A video that failed this way: **Record the same plan again**, at no AI cost.

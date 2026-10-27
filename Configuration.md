@@ -28,6 +28,7 @@ Older versions of `video-demo:install` made a copy in every app. Install now rem
 | `recorder.user_types` | | The types of user to record as, when they can't be found from your roles |
 | `recorder.check_pages` | | Check pages before planning and recording (on by default) |
 | `recorder.rehearse` | `VIDEO_DEMO_REHEARSE` | [Rehearse each plan](The-Studio#the-plan-is-rehearsed-before-it-is-recorded) without recording before recording it, on sample data (on) |
+| `recorder.parallel_versions` | `VIDEO_DEMO_PARALLEL_VERSIONS` | How many of a video's screens are rehearsed and recorded [at once](Styles-and-Screens#several-screens-at-once) (4, every screen; 1 or `false` for one after another) |
 | `recorder.channel` | `VIDEO_DEMO_BROWSER_CHANNEL` | `chrome` to record with installed Chrome, for apps that play MP4 |
 | `recorder.ffmpeg` | `VIDEO_DEMO_FFMPEG` | The ffmpeg to run |
 | `recorder.node`, `recorder.npm`, `recorder.node_modules` | `VIDEO_DEMO_NODE`, `VIDEO_DEMO_NPM`, `VIDEO_DEMO_NODE_MODULES` | The Node and npm to run, and where Playwright is installed |
@@ -42,6 +43,8 @@ Older versions of `video-demo:install` made a copy in every app. Install now rem
 | `studio.gate` | | Who may use the studio outside local |
 | `library.public`, `library.private` | | The library's prefixes, middleware and domains |
 | `library.stats` | `VIDEO_DEMO_STATS` | Count plays, how far viewers get, and searches that found nothing (off); see [The Library](The-Library#how-videos-are-watched) |
+| `library.player.pause_when_away` | `VIDEO_DEMO_PAUSE_WHEN_AWAY` | Players [pause while the viewer is away](The-Library#pausing-while-away-and-starting-where-the-viewer-left-off) and play again when they're back (off) |
+| `library.player.remember_position` | `VIDEO_DEMO_REMEMBER_POSITION` | Players [start where the viewer left off](The-Library#pausing-while-away-and-starting-where-the-viewer-left-off) (off) |
 | `limits.max_cost_per_video` | `VIDEO_DEMO_MAX_COST` | Each new video's spending limit ($0.50) |
 | `limits.page_looks` | `VIDEO_DEMO_PAGE_LOOKS` | How many pages the AI may [look at](The-Studio#the-ai-can-look-at-a-page) while planning a video (3; 0 turns it off) |
 | `limits` | | Request and repair limits per video |

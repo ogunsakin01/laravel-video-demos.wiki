@@ -72,6 +72,69 @@ Each published video's page in the studio has this code ready to copy, plus a pl
 
 A video made in [other languages](Other-Languages) plays in the page's language when there is a version in it. `language="fr"` picks one, and `:language="false"` always plays the video named.
 
+## Pausing while away, and starting where the viewer left off
+
+Since v1.0.0, two optional player behaviours, both off by default. Neither asks the viewer for any permission, and neither sends anything anywhere.
+
+### Pause while the viewer is away
+
+A playing video pauses when the viewer switches to another tab, or scrolls it mostly out of view (less than a quarter on screen) for a second. It plays again from the same place when they come back. Scrolling past quickly doesn't pause it.
+
+A video the viewer paused, moved to another place in, or watched to the end stays as they left it: it only plays by itself again after they press play. A video in picture-in-picture keeps playing. If the browser won't let it play again by itself, it stays paused for the viewer to play.
+
+### Start where the viewer left off
+
+A video the viewer left partway through starts at that place the next time they open it, with "Continues from 0:42 · Start over" under it. **Start over** plays it from the beginning.
+
+The place is kept in the viewer's own browser (localStorage) and nowhere else. It is kept for each video file, so another version of the video (the mobile one, say) or a new recording of it starts at the beginning. A place in the first or last three seconds isn't kept, a video watched to the end starts at the beginning next time, and a place is forgotten after 30 days. Opening a page and leaving it without playing changes nothing. Where localStorage isn't available (some private windows, blocked site data), videos simply start at the beginning.
+
+Starting partway needs a server that answers range requests, as nginx, Apache, S3, R2 and other storage services do. PHP's built-in server (`php artisan serve`) doesn't, so there the video starts at the beginning, without the note.
+
+### Turning them on
+
+For every player, in `.env`:
+
+```dotenv
+VIDEO_DEMO_PAUSE_WHEN_AWAY=true
+VIDEO_DEMO_REMEMBER_POSITION=true
+```
+
+These set `library.player.pause_when_away` and `library.player.remember_position` in `config/video-demo.php`. They apply to the library's pages, `<x-video-demo::player>`, `<x-video-demo::help>` and `<video-demo-player>`.
+
+For one Blade player:
+
+```blade
+<x-video-demo::player slug="post-a-job" pause-when-away remember-position />
+<x-video-demo::player slug="post-a-job" :pause-when-away="false" />  {{-- off here, though on for the app --}}
+```
+
+In a frontend that isn't Blade:
+
+```html
+<video-demo-player slug="post-a-job" pause-when-away="true" remember-position="true"></video-demo-player>
+```
+
+Without the attributes, `<video-demo-player>` follows the app's settings, which come with the video from `/help/videos/{slug}.json` (`player.pause_when_away`, `player.remember_position`).
+
+### Events
+
+The player fires these on the `<video>` (Blade) or on the `<video-demo-player>` element. They bubble, so one listener on `document` hears every player:
+
+| Event | When | `detail` |
+| --- | --- | --- |
+| `video-demo:auto-pause` | The video paused because the viewer went away | `{ reason: 'hidden' }` (another tab) or `{ reason: 'out-of-view' }` |
+| `video-demo:auto-resume` | The video played again when they came back | `{}` |
+
+```js
+document.addEventListener('video-demo:auto-pause', event => {
+  console.log('Paused while away:', event.detail.reason);
+});
+```
+
+### Browser support
+
+Every current browser: Chrome, Edge, Firefox and Safari, on desktop and phones. Pausing uses the Page Visibility API and `IntersectionObserver`; where `IntersectionObserver` is missing, only switching tabs pauses the video.
+
 ## Videos for this page
 
 Put this in your layout once, and every page shows the videos made of it:

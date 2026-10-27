@@ -47,6 +47,31 @@ The AI writes one plan for all of them. Where a layout differs, such as navigati
 
 The library's player picks the version that suits the viewer's screen. Sizes and defaults are in `devices` and `default_devices`.
 
+### Several screens at once
+
+A video made for more than one screen (desktop, TV, tablet, mobile) is rehearsed and recorded on all of them at the same time, up to 4, so it takes about as long as a video for one. Since v1.1.0 this is the default; in v1.0.x they went one after another unless you asked.
+
+To record them one after another, on a machine too busy to record several in real time, set in `.env`:
+
+```dotenv
+VIDEO_DEMO_PARALLEL_VERSIONS=1   # or false; 2 or 3 for that many at once
+```
+
+This is `recorder.parallel_versions` in `config/video-demo.php`. It never runs more than the video has.
+
+What stays the same:
+
+- Each screen is rehearsed and recorded on its own copy of the sample data, so what one screen saves (a job posted, a goal set) doesn't change what the next one shows.
+- The first screen that fails stops the others. The plan goes back to the AI, and its fix is rehearsed on every screen again before anything is recorded.
+- **Stop** ends every screen that is running.
+- Encoding goes one screen at a time, as ffmpeg already uses every core.
+
+For example, a 38-second video on desktop, TV, tablet and mobile, on an Apple M5 Pro, took 3 min 29 s one screen at a time, 1 min 50 s two at a time and 1 min 7 s all four at once. Each screen's video had the same length and the same frames either way. Planning takes as long as before, and a video for one screen is unchanged.
+
+Your app must answer several browsers at once. Herd, Valet, Sail and Octane do. With `php artisan serve`, set `PHP_CLI_SERVER_WORKERS=8` or more: `php artisan video-demo:work` makes 2 videos at once, each opening a browser for each of its screens.
+
+A finished video's log ends with how long it took and each stage, such as "Made in 1 min 15 s: checking pages 2 s; rehearsal 9 s; recording 52 s; encoding 12 s", so you can see where the time goes.
+
 ## GIF, square and vertical copies
 
 **Downloads** on a finished video's page makes copies for places that don't play the video as it is:
